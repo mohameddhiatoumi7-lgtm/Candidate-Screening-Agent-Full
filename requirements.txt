@@ -1,0 +1,39 @@
+# Backend
+fastapi
+pydantic[email]
+uvicorn[standard]
+
+# Google GenAI client
+google-genai
+
+# LangChain and LLM provider
+langchain
+openai
+
+# Orchestration
+crewai
+
+# Data and vector DB
+numpy
+pandas
+sqlalchemy
+psycopg2-binary
+pgvector
+motor
+
+# Parsing documents
+python-docx
+pdfminer.six
+
+# Needed by FastAPI for form/file parsing
+python-multipart
+
+# Env management
+python-dotenv
+
+# Tests
+pytest
+
+# PDF and BSON
+fpdf
+bson
