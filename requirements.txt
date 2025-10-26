@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+jinja2
+python-magic-bin
+pdfplumber
+PyMuPDF
+tika
+spacy
+spacy-transformers

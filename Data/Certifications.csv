@@ -1,0 +1,681 @@
+category,certification
+Cybersecurity,CompTIA Security+
+Cybersecurity,CompTIA CASP+
+Cybersecurity,CISSP
+Cybersecurity,CEH
+Cybersecurity,OSCP
+Cybersecurity,GSEC
+Cybersecurity,Blue Team Junior Analyst
+Cybersecurity,Security Blue Team
+Cybersecurity,CISM
+Cybersecurity,CRISC
+Cybersecurity,CompTIA CySA+
+Cybersecurity,CompTIA PenTest+
+Cybersecurity,GIAC Security Essentials
+Cybersecurity,Certified Information Systems Auditor (CISA)
+Cybersecurity,CCSP
+Cybersecurity,GIAC Certified Incident Handler (GCIH)
+Cybersecurity,GIAC Penetration Tester (GPEN)
+Cybersecurity,Offensive Security Certified Professional (OSCP+)
+Cybersecurity,Certified Cloud Security Professional (CCSP)
+Cybersecurity,Certified Red Team Professional (CRTP)
+Cybersecurity,Certified Blue Team Professional (CBTP)
+Cybersecurity,Certified SOC Analyst (CSA)
+Cybersecurity,Certified Threat Intelligence Analyst (CTIA)
+Cybersecurity,Certified Network Defender (CND)
+Cybersecurity,Certified Application Security Engineer (CASE)
+Cybersecurity,Certified Blockchain Security Professional (CBSP)
+Cybersecurity,Certified AI Security Engineer (CAISE)
+Cybersecurity,Certified DevSecOps Professional (CDP)
+Cybersecurity,Certified Zero Trust Architect (CZTA)
+Cybersecurity,Certified Data Privacy Solutions Engineer (CDPSE)
+Cybersecurity,Certified Kubernetes Security Specialist (CKS)
+Cybersecurity,Certified Incident Response Manager (CIRM)
+Cybersecurity,Certified Malware Analyst (CMA)
+Cybersecurity,Certified Forensic Examiner (CFE)
+Cybersecurity,Certified IoT Security Practitioner (CIOTSP)
+Cybersecurity,Certified Web Application Defender (CWAD)
+Cybersecurity,Certified Secure Software Lifecycle Professional (CSSLP)
+Cloud Computing,AWS Certified Solutions Architect
+Cloud Computing,Microsoft Certified: Azure Administrator
+Cloud Computing,Google Professional Cloud Architect
+Cloud Computing,AWS Certified Developer
+Cloud Computing,Microsoft Certified: Azure Solutions Architect Expert
+Cloud Computing,Google Associate Cloud Engineer
+Cloud Computing,AWS Certified SysOps Administrator
+Cloud Computing,Microsoft Certified: Azure Security Engineer Associate
+Cloud Computing,AWS Certified DevOps Engineer
+Cloud Computing,Microsoft Certified: Azure DevOps Engineer
+Cloud Computing,Google Professional Cloud DevOps Engineer
+Cloud Computing,AWS Certified Advanced Networking
+Cloud Computing,Microsoft Certified: Azure Network Engineer
+Cloud Computing,Google Professional Cloud Network Engineer
+Cloud Computing,AWS Certified Machine Learning Specialty
+Cloud Computing,Microsoft Certified: Azure AI Engineer
+Cloud Computing,Google Professional Machine Learning Engineer
+Cloud Computing,AWS Certified Database Specialty
+Cloud Computing,Microsoft Certified: Azure Database Administrator
+Cloud Computing,Google Professional Data Engineer
+Cloud Computing,AWS Certified Security Specialty
+Cloud Computing,Microsoft Certified: Azure Security Engineer
+Cloud Computing,Google Professional Cloud Security Engineer
+Cloud Computing,AWS Certified Data Analytics
+Cloud Computing,Microsoft Certified: Azure Data Scientist
+Cloud Computing,Google Professional Cloud Data Engineer
+Cloud Computing,Certified Kubernetes Administrator (CKA)
+Cloud Computing,Certified Kubernetes Security Specialist (CKS)
+Cloud Computing,Certified OpenStack Administrator (COA)
+Cloud Computing,Terraform Associate
+Cloud Computing,Docker Certified Associate (DCA)
+Cloud Computing,Red Hat Certified Architect (RHCA)
+Cloud Computing,VMware Certified Professional (VCP)
+Cloud Computing,IBM Cloud Professional Architect
+Networking,Cisco CCNA
+Networking,Cisco CCNP
+Networking,Cisco CCIE
+Networking,CompTIA Network+
+Networking,Juniper Networks Certified Associate (JNCIA)
+Networking,Juniper Networks Certified Professional (JNCP)
+Networking,Juniper Networks Certified Expert (JNCE)
+Networking,Arista Certified Engineering Associate (ACEA)
+Networking,Arista Certified Engineering Professional (ACEP)
+Networking,Palo Alto Networks Certified Network Security Engineer (PCNSE)
+Networking,F5 Certified BIG-IP Administrator (F5-CA)
+Networking,F5 Certified Solutions Expert (F5-CSE)
+Networking,Fortinet NSE 4 (Network Security Professional)
+Networking,Fortinet NSE 7 (Advanced Network Security Architect)
+Networking,VMware Certified Professional - Network Virtualization (VCP-NV)
+Networking,Citrix Certified Associate - Networking (CCA-N)
+Networking,Extreme Networks Certified Specialist (ENCS)
+Networking,Alcatel-Lucent Enterprise Certified Network Associate (ACNA)
+Networking,Alcatel-Lucent Enterprise Certified Network Professional (ACNP)
+Networking,Check Point Certified Security Administrator (CCSA)
+Networking,Check Point Certified Security Expert (CCSE)
+Networking,Zscaler Certified Cloud Professional (ZCCP)
+Networking,Zscaler Certified Cloud Administrator (ZCCA)
+Networking,SolarWinds Certified Professional (SCP)
+Networking,Riverbed Certified Solutions Associate (RCSA)
+Networking,Riverbed Certified Solutions Professional (RCSP)
+Networking,Cisco DevNet Associate
+Networking,Cisco DevNet Professional
+Networking,Cisco CyberOps Associate
+Networking,Cisco SD-WAN Solutions Specialist
+Networking,Cisco Meraki Solutions Specialist
+Data Science & AI,Microsoft Certified: Azure Data Scientist Associate
+Data Science & AI,Google Professional Data Engineer
+Data Science & AI,AWS Certified Data Analytics
+Data Science & AI,TensorFlow Developer Certificate
+Data Science & AI,Cloudera Certified Data Engineer
+Data Science & AI,IBM Data Science Professional
+Data Science & AI,SAS Certified Data Scientist
+Data Science & AI,DataCamp Certified Data Scientist
+Data Science & AI,Data Science Council of America (DASCA) Principal Data Scientist
+Data Science & AI,Certified Analytics Professional (CAP)
+Data Science & AI,Microsoft Certified: AI Engineer
+Data Science & AI,Google Professional Machine Learning Engineer
+Data Science & AI,AWS Certified Machine Learning Specialty
+Data Science & AI,NVIDIA Deep Learning Institute Certifications
+Data Science & AI,Intel AI Certification
+Data Science & AI,OpenCV AI Certification
+Data Science & AI,Hugging Face NLP Certification
+Data Science & AI,DataRobot Certified AI Engineer
+Data Science & AI,Alteryx Designer Core Certified
+Data Science & AI,Tableau Desktop Certified Associate
+Data Science & AI,Snowflake SnowPro Core Certification
+Data Science & AI,Databricks Certified Data Engineer Associate
+Data Science & AI,Databricks Certified Machine Learning Professional
+Data Science & AI,Neo4j Certified Professional
+Data Science & AI,MongoDB Certified Data Analyst
+Data Science & AI,Elastic Certified Engineer
+Data Science & AI,Splunk Certified Power User
+Data Science & AI,Splunk Certified Data Administrator
+Data Science & AI,Informatica Certified Data Engineer
+Data Science & AI,Talend Data Integration Certified Developer
+Project Management,Project Management Professional (PMP)
+Project Management,Certified ScrumMaster (CSM)
+Project Management,PRINCE2 Foundation
+Project Management,PRINCE2 Practitioner
+Project Management,PMI Agile Certified Practitioner (PMI-ACP)
+Project Management,Certified Scrum Product Owner (CSPO)
+Project Management,SAFe Scrum Master (SSM)
+Project Management,SAFe Advanced Scrum Master (SASM)
+Project Management,SAFe Product Owner/Product Manager (POPM)
+Project Management,Disciplined Agile Scrum Master (DASM)
+Project Management,Disciplined Agile Senior Scrum Master (DASSM)
+Project Management,ICAgile Certified Professional (ICP)
+Project Management,ICAgile Certified Expert (ICE)
+Project Management,Lean Six Sigma Green Belt (LSSGB)
+Project Management,Lean Six Sigma Black Belt (LSSBB)
+Project Management,Lean Six Sigma Master Black Belt (LSSMBB)
+Project Management,Certified Associate in Project Management (CAPM)
+Project Management,Program Management Professional (PgMP)
+Project Management,Portfolio Management Professional (PfMP)
+Project Management,PMI Risk Management Professional (PMI-RMP)
+Project Management,PMI Scheduling Professional (PMI-SP)
+Project Management,PMI Professional in Business Analysis (PMI-PBA)
+Project Management,Certified Project Director (CPD)
+Project Management,Certified Project Manager (CPM)
+Project Management,APMG International Project Management Certification
+Project Management,AXELOS MSP Foundation
+Project Management,AXELOS MSP Practitioner
+Project Management,AXELOS MoP Foundation
+Project Management,AXELOS MoP Practitioner
+Project Management,AXELOS P3O Foundation
+Project Management,AXELOS P3O Practitioner
+IT Service Management,ITIL Foundation
+IT Service Management,ITIL Practitioner
+IT Service Management,ITIL Intermediate
+IT Service Management,ITIL 4 Managing Professional
+IT Service Management,ITIL 4 Strategic Leader
+IT Service Management,ITIL Master
+IT Service Management,ISO/IEC 20000 Foundation
+IT Service Management,ISO/IEC 20000 Lead Auditor
+IT Service Management,ISO/IEC 20000 Lead Implementer
+IT Service Management,COBIT 5 Foundation
+IT Service Management,COBIT 2019 Foundation
+IT Service Management,COBIT 2019 Design & Implementation
+IT Service Management,VeriSM Foundation
+IT Service Management,VeriSM Plus
+IT Service Management,VeriSM Professional
+IT Service Management,SIAM Foundation
+IT Service Management,SIAM Professional
+IT Service Management,DevOps Foundation
+IT Service Management,DevOps Leader
+IT Service Management,DevOps Professional
+IT Service Management,DevSecOps Foundation
+IT Service Management,DevSecOps Professional
+IT Service Management,Site Reliability Engineering (SRE) Foundation
+IT Service Management,Site Reliability Engineering (SRE) Professional
+IT Service Management,Lean IT Foundation
+IT Service Management,Lean IT Kaizen
+IT Service Management,Lean IT Leadership
+IT Service Management,Business Relationship Management Professional (BRMP)
+IT Service Management,Certified Business Relationship Manager (CBRM)
+IT Service Management,TBM Executive Foundation
+IT Service Management,TBM Professional
+Software Development,Oracle Certified Professional: Java SE Programmer
+Software Development,Microsoft Certified: Azure Developer Associate
+Software Development,AWS Certified Developer
+Software Development,Google Associate Android Developer
+Software Development,Google Professional Cloud Developer
+Software Development,Red Hat Certified Engineer (RHCE)
+Software Development,Red Hat Certified Architect (RHCA)
+Software Development,Red Hat Certified Specialist in OpenShift
+Software Development,Red Hat Certified JBoss Developer (RHCJD)
+Software Development,Microsoft Certified: Power Platform Developer
+Software Development,Microsoft Certified: Dynamics 365 Developer
+Software Development,Salesforce Certified Platform Developer I
+Software Development,Salesforce Certified Platform Developer II
+Software Development,Salesforce Certified JavaScript Developer I
+Software Development,MuleSoft Certified Developer - Level 1
+Software Development,MuleSoft Certified Developer - Level 2
+Software Development,ServiceNow Certified Application Developer
+Software Development,ServiceNow Certified Implementation Specialist
+Software Development,Pega Certified System Architect (PCSA)
+Software Development,Pega Certified Senior System Architect (PCSSA)
+Software Development,Pega Certified Lead System Architect (PCLSA)
+Software Development,Docker Certified Associate (DCA)
+Software Development,Kubernetes Certified Application Developer (CKAD)
+Software Development,Certified Jenkins Engineer (CJE)
+Software Development,Certified Git Professional
+Software Development,Certified Python Developer
+Software Development,Certified Node.js Developer
+Software Development,Certified Rust Developer
+Software Development,Certified Go Developer
+Software Development,Certified Swift Developer
+Database Administration,Oracle Database Administrator Certified Professional
+Database Administration,Microsoft Certified: Azure Database Administrator Associate
+Database Administration,MongoDB Certified Developer
+Database Administration,MySQL Database Administrator
+Database Administration,PostgreSQL Certified Professional
+Database Administration,IBM Certified Database Administrator
+Database Administration,SAP HANA Certified Associate
+Database Administration,SAP HANA Certified Professional
+Database Administration,Teradata Certified Master
+Database Administration,Teradata Certified Professional
+Database Administration,Cloudera Certified Administrator for Apache Hadoop
+Database Administration,Cloudera Certified Professional: Data Engineer
+Database Administration,Snowflake SnowPro Core Certification
+Database Administration,Snowflake SnowPro Advanced Certification
+Database Administration,Databricks Certified Data Engineer Associate
+Database Administration,Databricks Certified Data Engineer Professional
+Database Administration,Elastic Certified Engineer
+Database Administration,Redis Certified Developer
+Database Administration,Redis Certified Administrator
+Database Administration,Cassandra Certified Administrator
+Database Administration,Neo4j Certified Professional
+Database Administration,Couchbase Certified Developer
+Database Administration,Couchbase Certified Administrator
+Database Administration,Microsoft SQL Server Certification
+Database Administration,Google Cloud Certified - Database Engineer
+Database Administration,AWS Certified Database Specialty
+Database Administration,MariaDB Certified DBA
+Database Administration,SQLite Certified Expert
+Database Administration,Firebird Certified Professional
+Database Administration,Amazon DynamoDB Certified Developer
+Testing,ISTQB CTFL
+Testing,ISTQB Certified Tester Foundation Level (CTFL)
+Testing,ISTQB CTAL-TA
+Testing,ISTQB Certified Tester Advanced Level (CTAL) - Test Analyst
+Testing,ISTQB CTAL-TM
+Testing,ISTQB Certified Tester Advanced Level (CTAL) - Test Manager
+Testing,ISTQB CTAL-TTA
+Testing,ISTQB Certified Tester Advanced Level (CTAL) - Technical Test Analyst
+Testing,ISTQB CTEL-TM
+Testing,ISTQB Certified Tester Expert Level (CTEL) - Test Management
+Testing,ISTQB CTEL-ITP
+Testing,ISTQB Certified Tester Expert Level (CTEL) - Improving the Test Process
+Testing,ISTQB CTEL-TAE
+Testing,ISTQB Certified Tester Expert Level (CTEL) - Test Automation Engineering
+Testing,ISTQB ATE
+Testing,ISTQB Agile Tester Extension
+Testing,ISTQB MBT
+Testing,ISTQB Model-Based Tester Extension
+Testing,ISTQB ST
+Testing,ISTQB Security Tester
+Testing,ISTQB PT
+Testing,ISTQB Performance Testing
+Testing,ISTQB AST
+Testing,ISTQB Automotive Software Tester
+Testing,ISTQB MAT
+Testing,ISTQB Mobile Application Testing
+Testing,ISTQB GT
+Testing,ISTQB Game Testing
+Testing,ISTQB AIT
+Testing,ISTQB AI Testing
+Testing,CSTE
+Testing,Certified Software Tester (CSTE) - QAI
+Testing,CSTE
+Testing,Certified Test Engineer (CSTE) - IIST
+Testing,CMST
+Testing,Certified Manager of Software Testing (CMST) - QAI
+Testing,CAST
+Testing,Certified Associate in Software Testing (CAST) - QAI
+Testing,CAT
+Testing,Certified Agile Tester (CAT) - ISTQB
+Testing,CST
+Testing,Certified Selenium Tester (CST)
+Testing,CTAE
+Testing,Certified Test Automation Engineer (CTAE)
+Testing,HP ASE-FT
+Testing,HP ASE - Functional Testing (V12)
+Testing,HP ASE-PT
+Testing,HP ASE - Performance Testing (V12)
+Testing,STC
+Testing,SOFTWARE TESTING CERTIFICATION (STC) - IEEE
+Testing,CMAT
+Testing,Certified Mobile App Tester (CMAT)
+Testing,CWAT
+Testing,Certified Web Application Tester (CWAT)
+Testing,CAPIT
+Testing,Certified API Tester (CAPIT)
+Testing,CDT
+Testing,Certified DevOps Tester (CDT)
+Testing,CPTS
+Testing,Certified Performance Testing Specialist (CPTS)
+Testing,CST
+Testing,Certified Security Tester (CST)
+Testing,CUT
+Testing,Certified Usability Tester (CUT)
+Testing,CGT
+Testing,Certified Game Tester (CGT)
+Testing,CAT
+Testing,Certified Accessibility Tester (CAT)
+Testing,CCTP
+Testing,Certified Cloud Testing Professional (CCTP)
+Testing,CAITP
+Testing,Certified AI Testing Professional (CAITP)
+Testing,CBT
+Testing,Certified Blockchain Tester (CBT)
+Testing,CIoTT
+Testing,Certified IoT Tester (CIoTT)
+Testing,CBDT
+Testing,Certified Big Data Tester (CBDT)
+Testing,CATE
+Testing,Certified Automation Testing Expert (CATE)
+Testing,CMTE
+Testing,Certified Manual Testing Expert (CMTE)
+Testing,CQAL
+Testing,Certified QA Lead (CQAL)
+Testing,CTA
+Testing,Certified Test Architect (CTA)
+Testing,CTDMP
+Testing,Certified Test Data Management Professional (CTDMP)
+Testing,CTEMP
+Testing,Certified Test Environment Management Professional (CTEMP)
+Testing,CSLTP
+Testing,Certified Shift-Left Testing Professional (CSLTP)
+Testing,CSRTP
+Testing,Certified Shift-Right Testing Professional (CSRTP)
+Testing,CETE
+Testing,Certified Exploratory Testing Expert (CETE)
+Testing,BDD Tester
+Testing,Certified Behavior-Driven Development (BDD) Tester
+Testing,TDD Tester
+Testing,Certified Test-Driven Development (TDD) Tester
+Testing,ATDD Tester
+Testing,Certified Acceptance Test-Driven Development (ATDD) Tester
+Testing,KDT Expert
+Testing,Certified Keyword-Driven Testing (KDT) Expert
+Testing,MBT Expert
+Testing,Certified Model-Based Testing (MBT) Expert
+Testing,CPTE
+Testing,Certified Pair Testing Expert (CPTE)
+Testing,CCTE
+Testing,Certified Crowdsourced Testing Expert (CCTE)
+Testing,CTSE
+Testing,Certified Test Strategy Expert (CTSE)
+Testing,CTEE
+Testing,Certified Test Estimation Expert (CTEE)
+Testing,CTMRE
+Testing,Certified Test Metrics and Reporting Expert (CTMRE)
+Testing,CTPIE
+Testing,Certified Test Process Improvement Expert (CTPIE)
+Testing,CTMME
+Testing,Certified Test Maturity Model Expert (CTMME)
+Testing,TCoE Expert
+Testing,Certified Test Center of Excellence (TCoE) Expert
+Testing,CTGE
+Testing,Certified Test Governance Expert (CTGE)
+Testing,CTAE
+Testing,Certified Test Audit Expert (CTAE)
+Testing,CTCE
+Testing,Certified Test Compliance Expert (CTCE)
+Testing,CTRME
+Testing,Certified Test Risk Management Expert (CTRME)
+Testing,CTLE
+Testing,Certified Test Leadership Expert (CTLE)
+Testing,CTCE
+Testing,Certified Test Coaching Expert (CTCE)
+Testing,CTME
+Testing,Certified Test Mentoring Expert (CTME)
+Testing,CTTE
+Testing,Certified Test Training Expert (CTTE)
+Testing,CTCE
+Testing,Certified Test Consulting Expert (CTCE)
+Testing,CTTEE
+Testing,Certified Test Tool Evaluation Expert (CTTEE)
+Testing,CTTIE
+Testing,Certified Test Tool Implementation Expert (CTTIE)
+Testing,CTTAE
+Testing,Certified Test Tool Administration Expert (CTTAE)
+Testing,CTTCE
+Testing,Certified Test Tool Customization Expert (CTTCE)
+Testing,CTTIE
+Testing,Certified Test Tool Integration Expert (CTTIE)
+Testing,CTTME
+Testing,Certified Test Tool Migration Expert (CTTME)
+Testing,CTTUE
+Testing,Certified Test Tool Upgrade Expert (CTTUE)
+Testing,CTTRE
+Testing,Certified Test Tool Retirement Expert (CTTRE)
+Testing,CTVME
+Testing,Certified Test Tool Vendor Management Expert (CTVME)
+Testing,CTLME
+Testing,Certified Test Tool License Management Expert (CTLME)
+Testing,CTCOE
+Testing,Certified Test Tool Cost Optimization Expert (CTCOE)
+Testing,CTRE
+Testing,Certified Test Tool ROI Expert (CTRE)
+Testing,CTTCOE
+Testing,Certified Test Tool TCO Expert (CTTCOE)
+Testing,CTBE
+Testing,Certified Test Tool Benchmarking Expert (CTBE)
+Testing,CTSE
+Testing,Certified Test Tool Selection Expert (CTSE)
+Testing,CTPE
+Testing,Certified Test Tool Procurement Expert (CTPE)
+Testing,CTCME
+Testing,Certified Test Tool Contract Management Expert (CTCME)
+Testing,CTNE
+Testing,Certified Test Tool Negotiation Expert (CTNE)
+Testing,CTLCE
+Testing,Certified Test Tool Legal Compliance Expert (CTLCE)
+Testing,CTSE
+Testing,Certified Test Tool Security Expert (CTSE)
+Testing,CTPE
+Testing,Certified Test Tool Privacy Expert (CTPE)
+Testing,CTDPE
+Testing,Certified Test Tool Data Protection Expert (CTDPE)
+Testing,CTGE
+Testing,Certified Test Tool GDPR Compliance Expert (CTGE)
+Testing,CTHE
+Testing,Certified Test Tool HIPAA Compliance Expert (CTHE)
+Testing,CTSCE
+Testing,Certified Test Tool SOC2 Compliance Expert (CTSCE)
+Testing,CTICE
+Testing,Certified Test Tool ISO 27001 Compliance Expert (CTICE)
+Testing,CTPCE
+Testing,Certified Test Tool PCI DSS Compliance Expert (CTPCE)
+Testing,CTNCE
+Testing,Certified Test Tool NIST Compliance Expert (CTNCE)
+Testing,CTFCE
+Testing,Certified Test Tool FISMA Compliance Expert (CTFCE)
+Testing,CTFCE
+Testing,Certified Test Tool FedRAMP Compliance Expert (CTFCE)
+Testing,CTCCE
+Testing,Certified Test Tool CMMC Compliance Expert (CTCCE)
+Testing,CTSCE
+Testing,Certified Test Tool SOX Compliance Expert (CTSCE)
+Testing,CTGCE
+Testing,Certified Test Tool GLBA Compliance Expert (CTGCE)
+Testing,CTFCE
+Testing,Certified Test Tool FINRA Compliance Expert (CTFCE)
+Testing,CTSCE
+Testing,Certified Test Tool SEC Compliance Expert (CTSCE)
+Testing,CTFCE
+Testing,Certified Test Tool FDA Compliance Expert (CTFCE)
+Testing,CTHCE
+Testing,Certified Test Tool HIPAA-HITECH Compliance Expert (CTHCE)
+Testing,CTCCE
+Testing,Certified Test Tool CCPA Compliance Expert (CTCCE)
+Testing,CTPCE
+Testing,Certified Test Tool PIPEDA Compliance Expert (CTPCE)
+Testing,CTLCE
+Testing,Certified Test Tool LGPD Compliance Expert (CTLCE)
+Testing,CTPCE
+Testing,Certified Test Tool POPIA Compliance Expert (CTPCE)
+Testing,CTACE
+Testing,Certified Test Tool APEC CBPR Compliance Expert (CTACE)
+Testing,CTPSE
+Testing,Certified Test Tool Privacy Shield Compliance Expert (CTPSE)
+Testing,CTSCE
+Testing,Certified Test Tool Schrems II Compliance Expert (CTSCE)
+Testing,CTBCE
+Testing,Certified Test Tool BCR Compliance Expert (CTBCE)
+Testing,CTSCCE
+Testing,Certified Test Tool SCC Compliance Expert (CTSCCE)
+Testing,CTDCE
+Testing,Certified Test Tool DPIA Compliance Expert (CTDCE)
+Testing,CTPCE
+Testing,Certified Test Tool PIA Compliance Expert (CTPCE)
+Testing,CTLCE
+Testing,Certified Test Tool LIA Compliance Expert (CTLCE)
+Testing,CTTCE
+Testing,Certified Test Tool TIA Compliance Expert (CTTCE)
+Testing,CTRCE
+Testing,Certified Test Tool ROPA Compliance Expert (CTRCE)
+Testing,CTDCE
+Testing,Certified Test Tool DPO Compliance Expert (CTDCE)
+Testing,CTCCE
+Testing,Certified Test Tool CPO Compliance Expert (CTCCE)
+Testing,CTCCE
+Testing,Certified Test Tool CISO Compliance Expert (CTCCE)
+Testing,CTDCE
+Testing,Certified Test Tool DPO-CISO Collaboration Expert (CTDCE)
+Testing,CTPDE
+Testing,Certified Test Tool Privacy by Design Expert (CTPDE)
+Testing,CTSDE
+Testing,Certified Test Tool Security by Design Expert (CTSDE)
+Testing,CTPDE
+Testing,Certified Test Tool Privacy by Default Expert (CTPDE)
+Testing,CTSDE
+Testing,Certified Test Tool Security by Default Expert (CTSDE)
+Testing,CTDME
+Testing,Certified Test Tool Data Minimization Expert (CTDME)
+Testing,CTPLE
+Testing,Certified Test Tool Purpose Limitation Expert (CTPLE)
+Testing,CTSLE
+Testing,Certified Test Tool Storage Limitation Expert (CTSLE)
+Testing,CTAE
+Testing,Certified Test Tool Accuracy Expert (CTAE)
+Testing,CTICE
+Testing,Certified Test Tool Integrity & Confidentiality Expert (CTICE)
+Testing,CTAE
+Testing,Certified Test Tool Accountability Expert (CTAE)
+Testing,CTTE
+Testing,Certified Test Tool Transparency Expert (CTTE)
+Testing,CTLE
+Testing,Certified Test Tool Lawfulness Expert (CTLE)
+Testing,CTFE
+Testing,Certified Test Tool Fairness Expert (CTFE)
+Testing,CTNDE
+Testing,Certified Test Tool Non-Discrimination Expert (CTNDE)
+Testing,CTCME
+Testing,Certified Test Tool Consent Management Expert (CTCME)
+Testing,CTLIE
+Testing,Certified Test Tool Legitimate Interest Expert (CTLIE)
+Testing,CTCNE
+Testing,Certified Test Tool Contractual Necessity Expert (CTCNE)
+Testing,CTLOE
+Testing,Certified Test Tool Legal Obligation Expert (CTLOE)
+Testing,CTVIE
+Testing,Certified Test Tool Vital Interest Expert (CTVIE)
+Testing,CTPTE
+Testing,Certified Test Tool Public Task Expert (CTPTE)
+Testing,CTDSRE
+Testing,Certified Test Tool Data Subject Rights Expert (CTDSRE)
+Testing,CTRAE
+Testing,Certified Test Tool Right to Access Expert (CTRAE)
+Testing,CTRRE
+Testing,Certified Test Tool Right to Rectification Expert (CTRRE)
+Testing,CTREE
+Testing,Certified Test Tool Right to Erasure Expert (CTREE)
+Testing,CTRRE
+Testing,Certified Test Tool Right to Restriction Expert (CTRRE)
+Testing,CTRPE
+Testing,Certified Test Tool Right to Portability Expert (CTRPE)
+Testing,CTROE
+Testing,Certified Test Tool Right to Object Expert (CTROE)
+Testing,CTRNDE
+Testing,Certified Test Tool Right to Not be Subject to Automated Decision-Making Expert (CTRNDE)
+Testing,CTRCE
+Testing,Certified Test Tool Right to Complain Expert (CTRCE)
+Testing,CTJRE
+Testing,Certified Test Tool Right to Judicial Remedy Expert (CTJRE)
+Testing,CTRCE
+Testing,Certified Test Tool Right to Compensation Expert (CTRCE)
+Testing,CTDBNE
+Testing,Certified Test Tool Data Breach Notification Expert (CTDBNE)
+Testing,CTDPIAE
+Testing,Certified Test Tool Data Protection Impact Assessment Expert (CTDPIAE)
+Testing,CTDPOE
+Testing,Certified Test Tool Data Protection Officer Expert (CTDPOE)
+Testing,CTEURE
+Testing,Certified Test Tool EU Representative Expert (CTEURE)
+Testing,CTDPE
+Testing,Certified Test Tool Data Processor Expert (CTDPE)
+Testing,CTDCE
+Testing,Certified Test Tool Data Controller Expert (CTDCE)
+Testing,CTJCE
+Testing,Certified Test Tool Joint Controller Expert (CTJCE)
+Testing,CTTPE
+Testing,Certified Test Tool Third Party Expert (CTTPE)
+Testing,CTSPE
+Testing,Certified Test Tool Sub-Processor Expert (CTSPE)
+Testing,CTDTE
+Testing,Certified Test Tool Data Transfers Expert (CTDTE)
+Testing,CTBCRE
+Testing,Certified Test Tool Binding Corporate Rules Expert (CTBCRE)
+Testing,CTSCCE
+Testing,Certified Test Tool Standard Contractual Clauses Expert (CTSCCE)
+Testing,CTADE
+Testing,Certified Test Tool Adequacy Decision Expert (CTADE)
+Testing,CTDE
+Testing,Certified Test Tool Derogations Expert (CTDE)
+Testing,CTOSSE
+Testing,Certified Test Tool One-Stop-Shop Expert (CTOSSE)
+Testing,CTLSAE
+Testing,Certified Test Tool Lead Supervisory Authority Expert (CTLSAE)
+Testing,CTEDPBE
+Testing,Certified Test Tool European Data Protection Board Expert (CTEDPBE)
+Testing,CTNDPAE
+Testing,Certified Test Tool National Data Protection Authority Expert (CTNDPAE)
+Testing,CTGDCE
+Testing,Certified Test Tool GDPR Certification Expert (CTGDCE)
+Testing,CTGCCOE
+Testing,Certified Test Tool GDPR Code of Conduct Expert (CTGCCOE)
+Testing,CTGSE
+Testing,Certified Test Tool GDPR Seal Expert (CTGSE)
+Testing,CTGME
+Testing,Certified Test Tool GDPR Mark Expert (CTGME)
+Testing,CTGTME
+Testing,Certified Test Tool GDPR Trust Mark Expert (CTGTME)
+Testing,CTGCFE
+Testing,Certified Test Tool GDPR Compliance Framework Expert (CTGCFE)
+Testing,CTGCPE
+Testing,Certified Test Tool GDPR Compliance Program Expert (CTGCPE)
+Testing,CTGCAE
+Testing,Certified Test Tool GDPR Compliance Audit Expert (CTGCAE)
+Testing,CTGCAE
+Testing,Certified Test Tool GDPR Compliance Assessment Expert (CTGCAE)
+Testing,CTGCME
+Testing,Certified Test Tool GDPR Compliance Monitoring Expert (CTGCME)
+Testing,CTGCRE
+Testing,Certified Test Tool GDPR Compliance Reporting Expert (CTGCRE)
+Testing,CTGCDE
+Testing,Certified Test Tool GDPR Compliance Documentation Expert (CTGCDE)
+Testing,CTGCTE
+Testing,Certified Test Tool GDPR Compliance Training Expert (CTGCTE)
+Testing,CTGCAE
+Testing,Certified Test Tool GDPR Compliance Awareness Expert (CTGCAE)
+Testing,CTGCCE
+Testing,Certified Test Tool GDPR Compliance Culture Expert (CTGCCE)
+Testing,CTGCME
+Testing,Certified Test Tool GDPR Compliance Maturity Expert (CTGCME)
+Testing,CTGCSE
+Testing,Certified Test Tool GDPR Compliance Strategy Expert (CTGCSE)
+Testing,CTGCRE
+Testing,Certified Test Tool GDPR Compliance Roadmap Expert (CTGCRE)
+Testing,CTGCIE
+Testing,Certified Test Tool GDPR Compliance Implementation Expert (CTGCIE)
+Testing,CTGCOE
+Testing,Certified Test Tool GDPR Compliance Operation Expert (CTGCOE)
+Testing,CTGCME
+Testing,Certified Test Tool GDPR Compliance Maintenance Expert (CTGCME)
+Testing,CTGCIE
+Testing,Certified Test Tool GDPR Compliance Improvement Expert (CTGCIE)
+Testing,CTGCOE
+Testing,Certified Test Tool GDPR Compliance Optimization Expert (CTGCOE)
+Testing,CTGCIE
+Testing,Certified Test Tool GDPR Compliance Innovation Expert (CTGCIE)
+Testing,CTGCTE
+Testing,Certified Test Tool GDPR Compliance Transformation Expert (CTGCTE)
+Testing,CTGCDE
+Testing,Certified Test Tool GDPR Compliance Digitalization Expert (CTGCDE)
+Testing,CTGCAE
+Testing,Certified Test Tool GDPR Compliance Automation Expert (CTGCAE)
+Testing,CTGCAIE
+Testing,Certified Test Tool GDPR Compliance AI Expert (CTGCAIE)
+Testing,CTGCBE
+Testing,Certified Test Tool GDPR Compliance Blockchain Expert (CTGCBE)
+Testing,CTGCIOE
+Testing,Certified Test Tool GDPR Compliance IoT Expert (CTGCIOE)
+Testing,CTGCCE
+Testing,Certified Test Tool GDPR Compliance Cloud Expert (CTGCCE)
+Testing,CTGCBDE
+Testing,Certified Test Tool GDPR Compliance Big Data Expert (CTGCBDE)
+Testing,CTGCAE
+Testing,Certified Test Tool GDPR Compliance Analytics Expert (CTGCAE)
+Testing,CTGCMLE
+Testing,Certified Test Tool GDPR Compliance Machine Learning Expert (CTGCMLE)
+Testing,CTGCDLE
+Testing,Certified Test Tool GDPR Compliance Deep Learning Expert (CTGCDLE)
+Testing,CTGNLE
+Testing,Certified Test Tool GDPR Compliance NLP Expert (CTGNLE)
+Testing,CTGCCVE
+Testing,Certified Test Tool GDPR Compliance Computer Vision Expert (CTGCCVE)
+Testing,CTGCRE
+Testing,Certified Test Tool GDPR Compliance Robotics Expert (CTGCRE)
+Testing,CTGCDSE
+Testing,Certified Test Tool GDPR Compliance Data Science Expert (CTGCDSE)
