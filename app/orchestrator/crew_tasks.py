@@ -180,12 +180,13 @@ async def job_offer_parse_and_embed_task(job_offer_data: dict):
     """
     # Connexion MongoDB
     client = motor.motor_asyncio.AsyncIOMotorClient(MONGODB_URI)
-    db = client["candidate_screening"]
+    db = client["joblens_db"]
     job_offers_collection = db["job_offers"]
     job_embeddings_collection = db["job_embeddings"]
 
     # 1. Enregistrer l'offre brute
-    job_offer_insert_result = await job_offers_collection.insert_one(job_offer_data)
+    job_offer_to_insert = job_offer_data.copy()
+    job_offer_insert_result = await job_offers_collection.insert_one(job_offer_to_insert)
     job_offer_id = job_offer_insert_result.inserted_id
 
     # 2. Générer l'embedding ready corpus
