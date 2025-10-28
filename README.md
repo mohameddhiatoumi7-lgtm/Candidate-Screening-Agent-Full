@@ -53,7 +53,7 @@ We are using a custom model, make sure it’s placed in:
 ```
 output/model-best/
 ```
-
+![model link](https://drive.google.com/drive/folders/1J-q6UM0uhiGqqjClqmIVuB4fx_aHrirW?usp=sharing)
 ---
 
 ## Run the API
