@@ -33,7 +33,6 @@ This project implements an **AI-powered candidate-to-job matching system** using
 ---
 
 ## System Architecture
-
 The pipeline consists of three main layers:
 
 1. **API Layer (FastAPI)**
@@ -53,6 +52,8 @@ The pipeline consists of three main layers:
    * **Matching Service**: Retrieves candidate and top job embeddings
    * **LLM Service (Mistral)**: Generates score + explanation
    * **Scoring Engine**: Combines similarity and LLM score for final ranking
+
+![System workflow Diagram](system_diagram.png)
 
 ---
 
