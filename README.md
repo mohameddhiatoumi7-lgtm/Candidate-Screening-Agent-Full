@@ -48,12 +48,12 @@ pip install -r requirements.txt
 
 ### 4. Use Roberta-base model based on spaCy Language Model 
 
-We are using a custom model, make sure it’s placed in:
+We are using a custom ![model](https://drive.google.com/drive/folders/1J-q6UM0uhiGqqjClqmIVuB4fx_aHrirW?usp=sharing), make sure it’s placed in:
 
 ```
 output/model-best/
 ```
-![model link](https://drive.google.com/drive/folders/1J-q6UM0uhiGqqjClqmIVuB4fx_aHrirW?usp=sharing)
+
 ---
 
 ## Run the API
