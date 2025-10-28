@@ -19,3 +19,4 @@ class Match(BaseModel):
     similarity_score: float  # Cosine similarity (0-1)
     llm_explanation: str
     llm_score: int  # 0-100 from LLM
+    final_score: float # average final score of llm_score and similarity_score 

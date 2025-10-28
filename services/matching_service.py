@@ -20,7 +20,7 @@ def match_cv_to_jobs(cv_id: str) -> List[Dict]:
     cv_vs = get_vectorstore("cvs")
     job_vs = get_vectorstore("jobs")
 
-    # Get CV
+    # Retrieve the candidate CV
     cv_result = cv_vs._collection.get(ids=[cv_id], include=["documents", "metadatas"])
     if not cv_result["ids"]:
         raise ValueError(f"CV {cv_id} not found.")
@@ -28,43 +28,59 @@ def match_cv_to_jobs(cv_id: str) -> List[Dict]:
     cv_corpus = cv_result["documents"][0]
     cv_metadata = cv_result["metadatas"][0]
 
-    # Search top 5 jobs
-    results = job_vs.similarity_search_with_score(cv_corpus, k=5)
+    # Retrieve top 15 most similar jobs
+    results = job_vs.similarity_search_with_score(cv_corpus, k=15)
 
     matches = []
     for doc, distance in results:
         job_id = doc.metadata["id"]
-        job_corpus = doc.page_content  # This is the document (corpus)
-        similarity_score = max(0, 1 - distance)  # Convert distance to similarity
+        job_corpus = doc.page_content
+        similarity_score = max(0, 1 - distance)
 
-        # LLM explanation
+        # --- Engineered prompt: Score FIRST, then explanation ---
         prompt = PromptTemplate.from_template(
-            """Compare CV and Job. Provide fit explanation and score 0-100.
+            """You are an expert technical recruiter.
+                Compare the candidate CV with the job description and evaluate the match.
 
-            CV: {cv_corpus}
-            Job: {job_corpus}
+                Candidate CV:
+                {cv_corpus}
 
-            Response format:
-            Explanation: [your reasoning]
-            Score: [0-100]
+                Job Description:
+                {job_corpus}
+
+                Please respond **strictly** in the following format:
+
+                Score: [a number between 0 and 100]
+                Explanation: [a detailed explanation of why you gave this score, covering skills match, experience, and job requirements.]
             """
         )
-        chain = prompt | llm
-        response = chain.invoke({"cv_corpus": cv_corpus, "job_corpus": job_corpus}).content
 
+        formatted_prompt = prompt.format_prompt(
+            cv_corpus=cv_corpus,
+            job_corpus=job_corpus
+        ).to_string()
+
+        response = llm.invoke(formatted_prompt)
+        raw_output = response.content.strip()
+
+        # --- Try to parse the LLM response cleanly ---
         try:
-            explanation = response.split("Score:")[0].replace("Explanation:", "").strip()
-            llm_score = int(response.split("Score:")[1].strip())
-        except:
-            explanation = response
+            score_part = raw_output.split("Explanation:")[0]
+            llm_score = int(score_part.replace("Score:", "").strip())
+            explanation = raw_output.split("Explanation:")[1].strip()
+        except Exception:
             llm_score = 0
+            explanation = raw_output
 
         matches.append({
             "cv_id": cv_id,
             "job_id": job_id,
             "similarity_score": round(similarity_score, 4),
+            "llm_score": llm_score,
             "llm_explanation": explanation,
-            "llm_score": llm_score
+            "llm_raw_output": raw_output ,
+            "final_score": (llm_score/100)*0.6 + round(similarity_score,4)*0.4
         })
 
+    # Sort by LLM score descending
     return sorted(matches, key=lambda x: x["llm_score"], reverse=True)
