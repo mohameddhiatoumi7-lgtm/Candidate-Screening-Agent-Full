@@ -1,23 +1,30 @@
 from .base_agent import BaseAgent
 from .langchain_compat import PromptTemplate
 import json
-
+import numpy as np
+from pymongo import MongoClient
 
 class MatcherAgent(BaseAgent):
-    def compute_match(self, cv_json, job_json) -> dict:
-        prompt_template = """
-Compare the candidate CV (JSON) with the job description (JSON). Return JSON with:
-- "match_score": 0-100
-- "strong_points": key strengths
-- "weak_points": gaps
-- "recommendation": Yes/No
-Candidate: {cv_json}
-Job: {job_json}
-"""
-        prompt = PromptTemplate(input_variables=["cv_json", "job_json"], template=prompt_template)
-        formatted = prompt.format(cv_json=cv_json, job_json=job_json)
-        response = self.ask(formatted)
-        try:
-            return json.loads(response)
-        except Exception:
-            return {"raw_response": response}
+    def compute_match(self, cv_id, job_id) -> dict:
+        # Connexion à MongoDB
+        client = MongoClient("mongodb://localhost:27017/")
+        db = client["joblens_db"]
+
+        # Récupérer l'embedding du CV
+        cv_doc = db["cv_embeddings_vectors"].find_one({"source_id": cv_id})
+        job_doc = db["job_embeddings_vectors"].find_one({"source_id": job_id})
+
+        if not cv_doc or not job_doc:
+            return {"error": "Embedding non trouvé pour le CV ou le job."}
+
+        cv_emb = np.array(cv_doc["vector"])
+        job_emb = np.array(job_doc["vector"])
+
+        # Calcul de la similarité cosinus
+        score = float(np.dot(cv_emb, job_emb) / (np.linalg.norm(cv_emb) * np.linalg.norm(job_emb)))
+
+        return {
+            "cv_id": cv_id,
+            "job_id": job_id,
+            "score": score
+        }

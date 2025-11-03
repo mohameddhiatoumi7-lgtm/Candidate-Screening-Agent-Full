@@ -15,3 +15,12 @@ def obj_id_to_str(data):
     if isinstance(data, ObjectId):
         return str(data)
     return data
+
+async def add_feedback(feedback_data: dict) -> dict:
+    """
+    Inserts feedback data into the 'feedback' collection.
+    """
+    feedback_collection = db["feedback"]
+    result = await feedback_collection.insert_one(feedback_data)
+    return {"id": str(result.inserted_id)}
+

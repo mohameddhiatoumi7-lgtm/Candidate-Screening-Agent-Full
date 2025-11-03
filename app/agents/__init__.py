@@ -5,7 +5,7 @@ from .career_path import CareerPathAgent
 from .cover_letter import CoverLetterAgent
 from .cv_embedding import CvEmbeddingAgent
 from .cv_parser import CVParserAgent
-from .interview import InterviewAgent
+# from .interview import InterviewAgent
 from .job_embedding import JobEmbeddingAgent
 from .job_parser import JobParserAgent
 from .matcher import MatcherAgent

@@ -10,33 +10,15 @@ class JobParserAgent(BaseAgent):
         title, company, location, employment_type, experience_required, education_required,
         skills_required, responsibilities, benefits, description, domain
         """
-        prompt = f"""
-You are a professional recruitment assistant. Analyze the following job description and extract all relevant information in a structured JSON format.
-Include the following fields strictly:
-- "title"
-- "company"
-- "location"
-- "employment_type"
-- "experience_required"
-- "education_required"
-- "skills_required" (list)
-- "responsibilities" (list)
-- "benefits" (list)
-- "description" (full description text)
-- "domain" (categorize the job sector/domain, e.g., Software Development, Human Resources, Marketing)
+        prompt_template = self.prompts['job_parser']
+        prompt = prompt_template.format(job_text=job_text)
 
-Return ONLY valid JSON, no text outside JSON.
+        response_text = self.ask(prompt)
+        parsed_job = self._parse_json_response(response_text)
 
-Job description:
-{job_text}
-"""
-
-        response = self.ask(prompt)
-
-        try:
-            parsed_job = json.loads(response)
-        except json.JSONDecodeError:
-            parsed_job = self._attempt_fix_json(response)
+        if "error" in parsed_job:
+            # If parsing fails, return the error
+            return parsed_job
 
         # Assurer la présence de tous les champs même si LLM ne les fournit pas
         defaults = {
@@ -61,18 +43,6 @@ Job description:
                 parsed_job[key] = [parsed_job[key]]
 
         return parsed_job
-
-    def _attempt_fix_json(self, text: str) -> Dict:
-        """
-        Tentative simple pour corriger un JSON mal formé
-        """
-        try:
-            start = text.find("{")
-            end = text.rfind("}") + 1
-            json_text = text[start:end]
-            return json.loads(json_text)
-        except Exception:
-            return {"raw_response": text}
 
     def parse_jobs_from_file_content(self, jobs: List[Dict]) -> List[Dict]:
         """

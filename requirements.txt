@@ -5,7 +5,7 @@ uvicorn[standard]
 
 # Google GenAI client
 google-genai
-
+sentence_transformers
 # LangChain and LLM provider
 langchain
 openai
@@ -24,12 +24,13 @@ motor
 # Parsing documents
 python-docx
 pdfminer.six
-
+ PyMuPDF
 # Needed by FastAPI for form/file parsing
 python-multipart
 
 # Env management
 python-dotenv
+passlib[bcrypt]
 
 # Tests
 pytest
@@ -37,3 +38,5 @@ pytest
 # PDF and BSON
 fpdf
 bson
+PyYAML
+pandas

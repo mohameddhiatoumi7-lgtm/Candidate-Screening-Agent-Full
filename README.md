@@ -1,120 +1,90 @@
-# Recrutement Intelligent 🚀
+# NueraHire - Agent de présélection des candidats
 
-Ce projet est une API de recrutement intelligent conçue pour automatiser et améliorer le processus d'embauche. Elle utilise des modèles de langage (LLM) via `crewai` et Google Gemini pour analyser des CVs, les comparer à des offres d'emploi, générer des questions d'entretien, et bien plus encore.
+NueraHire est une plateforme intelligente conçue pour rationaliser le processus de recrutement pour les recruteurs et améliorer l'expérience de recherche d'emploi pour les candidats. La plateforme s'appuie sur une architecture à base d'agents pour automatiser des tâches telles que l'analyse de CV, la mise en correspondance de postes et la génération de contenu.
 
-## Architecture du Projet
+## Scénarios d'utilisation
 
-Le projet suit une architecture modulaire pour séparer les préoccupations et faciliter la maintenance.
+### Pour les candidats
 
-```
-candidate-screening-agent-multi_agent_process/
-├── app/
-│   ├── agents/
-│   ├── core/
-│   ├── definitions/
-│   ├── embedding/
-│   ├── orchestrator/
-│   ├── routes/
-│   ├── schemas/
-│   ├── scripts/
-│   ├── __init__.py
-│   └── main.py
-├── data/
-├── scripts/
-├── .env
-├── .gitignore
-├── architecture.md
-├── README.md
-└── requirements.txt
-```
+**1. Inscription et création de profil transparentes**
 
--   **`app/main.py`**: Initialise l'application FastAPI, configure le middleware (CORS) et inclut les différents routeurs.
--   **`app/routes/`**: Chaque fichier définit un groupe d'endpoints pour une fonctionnalité spécifique (ex: `cv_routes.py` pour tout ce qui concerne les CVs).
--   **`app/schemas/`**: Contient les modèles Pydantic qui définissent la structure des données attendues en entrée et en sortie de l'API.
--   **`app/agents/`**: Le cœur intelligent de l'application. Chaque agent est une classe spécialisée dans une tâche précise (ex: `CVParserAgent` pour extraire les informations d'un CV). Ils utilisent l'API Google Gemini pour effectuer leurs tâches.
--   **`app/orchestrator/`**: Définit les `Task` de la bibliothèque `crewai`. Ces tâches combinent les agents pour réaliser des workflows complexes.
+*   **Inscription :** Les candidats peuvent créer un compte sur la plateforme NueraHire.
+*   **Téléchargement de CV :** Après l'inscription, les candidats peuvent télécharger leur CV au format PDF.
+*   **Remplissage automatique du profil :** Le système analyse automatiquement le CV téléchargé et remplit les informations du profil du candidat, y compris les informations personnelles, l'expérience professionnelle, la formation, les compétences, etc.
+*   **Gestion du profil :** Les candidats peuvent consulter, modifier et mettre à jour les informations de leur profil à tout moment.
 
-## Technologies Utilisées
+**2. Recherche d'emploi et candidature intelligentes**
 
--   **Backend**: FastAPI
--   **Serveur ASGI**: Uvicorn
--   **IA & LLM**:
-    -   `crewai` pour l'orchestration d'agents
-    -   `langchain` pour les abstractions LLM
-    -   `google-genai` pour l'API Google Gemini
--   **Base de Données**:
-    -   `motor` pour la connexion asynchrone à MongoDB
--   **Manipulation de Données**: `pydantic`, `numpy`, `pandas`
--   **Gestion de Fichiers**: `pdfminer.six` (lecture de PDF), `fpdf2` (création de PDF)
--   **Configuration**: `python-dotenv`
+*   **Recherche d'emploi :** Les candidats peuvent rechercher des offres d'emploi en fonction de mots-clés, de lieu et d'autres filtres.
+*   **Recommandations de postes :** Le système recommande de manière proactive des offres d'emploi pertinentes aux candidats en fonction de leur profil et de leur CV.
+*   **Génération de lettres de motivation :** Lorsqu'un candidat trouve un emploi qui l'intéresse, le système peut générer une lettre de motivation personnalisée et adaptée à la description du poste.
 
-## 🚀 Installation et Lancement
+**3. Outils d'amélioration de carrière**
 
-Suivez ces étapes pour mettre en place et lancer le projet localement.
+*   **Booster de carrière :** Les candidats peuvent recevoir des conseils personnalisés sur la manière d'améliorer leur parcours professionnel, y compris des suggestions de compétences à acquérir et de domaines sur lesquels se concentrer.
+*   **Parcours d'apprentissage :** Le système peut générer un parcours d'apprentissage personnalisé pour aider les candidats à acquérir de nouvelles compétences et à atteindre leurs objectifs de carrière.
+*   **Préparation aux entretiens :** Les candidats peuvent s'entraîner aux entretiens avec un agent d'entretien IA qui peut poser des questions pertinentes et fournir des commentaires.
 
-### 1. Prérequis
+### Pour les recruteurs
 
--   Python 3.11 ou supérieur
--   Conda (recommandé)
--   Une base de données MongoDB.
+**1. Publication et analyse d'offres d'emploi sans effort**
 
-### 2. Configuration de l'Environnement (avec Conda)
+*   **Publication d'offres d'emploi :** Les recruteurs peuvent créer et publier des offres d'emploi sur la plateforme.
+*   **Analyse des descriptions de poste :** Le système analyse les descriptions de poste pour extraire les exigences, les compétences et les qualifications clés.
 
-**a. Clonez le projet** (si ce n'est pas déjà fait)
+**2. Mise en correspondance et présélection automatisées des candidats**
 
-**b. Créez un fichier `.env`**
+*   **Mise en correspondance intelligente :** Le système met automatiquement en correspondance les candidats de la base de données avec les offres d'emploi publiées en fonction de la pertinence de leur profil et de leur CV.
+*   **Présélection des candidats :** Les recruteurs peuvent consulter une liste restreinte de candidats qualifiés pour chaque offre d'emploi, ce qui leur permet d'économiser du temps et des efforts dans le processus de sélection.
+*   **Consultation des profils :** Les recruteurs peuvent consulter les profils détaillés des candidats présélectionnés, y compris leur CV analysé et leurs informations de profil.
 
-À la racine du projet, créez un fichier nommé `.env` et ajoutez-y votre clé d'API Google Gemini et l'URL de votre base de données.
+## Architecture
 
-```env
-GOOGLE_GENAI_API_KEY="VOTRE_CLE_API_ICI"
-DATABASE_URL="mongodb://localhost:27017/"
-```
+La plateforme NueraHire est construite sur une architecture de microservices moderne :
 
-**c. Créez et activez un environnement Conda**
+*   **Backend :** Développé en Python à l'aide du framework FastAPI, le backend est responsable de la logique métier principale, de l'orchestration des agents et du service des API RESTful.
+*   **Frontend :** Développé en TypeScript à l'aide de la bibliothèque React, le frontend offre une interface utilisateur riche et interactive pour les candidats et les recruteurs.
+*   **Agents :** Le cœur de la plateforme est constitué d'une suite d'agents intelligents, chacun étant responsable d'une tâche spécifique (par exemple, analyse de CV, analyse de description de poste, mise en correspondance, etc.). Ces agents sont construits à l'aide de bibliothèques Python telles que NLTK, spaCy et scikit-learn.
+*   **Base de données :** MongoDB est utilisé comme base de données principale pour stocker les données des utilisateurs, les informations sur les postes et d'autres données d'application.
 
-Ouvrez un terminal à la racine du projet.
+## Pour commencer
 
-```bash
-# Créez l'environnement avec Python 3.11
-conda create --name recrutement-agent python=3.11
+### Prérequis
 
-# Activez l'environnement
-conda activate recrutement-agent
-```
+*   Python 3.9+
+*   Node.js 14+
+*   MongoDB
 
-### 3. Installation des Dépendances
+### Installation
 
-Avec l'environnement Conda activé, installez toutes les bibliothèques nécessaires.
+1.  **Clonez le référentiel :**
+    ```bash
+    git clone https://github.com/your-username/candidate-screening-agent.git
+    cd candidate-screening-agent
+    ```
 
-```bash
-pip install -r requirements.txt
-```
+2.  **Installez les dépendances du backend :**
+    ```bash
+    pip install -r requirements.txt
+    ```
 
-### 4. Lancement de l'Application
+3.  **Installez les dépendances du frontend :**
+    ```bash
+    cd NueraHire
+    npm install
+    ```
 
-Vous pouvez maintenant démarrer le serveur de développement.
+### Exécution de l'application
 
-```bash
-uvicorn app.main:app --reload
-```
+1.  **Démarrez le serveur backend :**
+    ```bash
+    uvicorn app.main:app --reload
+    ```
 
--   `app.main`: Indique à uvicorn de trouver le fichier `main.py` dans le dossier `app/`.
--   `:app`: Spécifie que l'objet FastAPI à exécuter s'appelle `app`.
--   `--reload`: Le serveur redémarrera automatiquement à chaque modification du code.
+2.  **Démarrez l'application frontend :**
+    ```bash
+    cd NueraHire
+    npm run dev
+    ```
 
-L'API sera accessible à l'adresse **`http://127.0.0.1:8000`**.
-
-Vous pouvez consulter la documentation interactive de l'API (Swagger UI) en vous rendant sur **`http://127.0.0.1:8000/docs`**.
-
-## Aperçu des Endpoints Principaux
-
--   `POST /workflow/upload_cv`: Uploadez un CV en PDF pour l'analyser, créer un embedding et le stocker.
--   `POST /agents/jobs/parse`: Uploadez un fichier JSON d'offres d'emploi pour les analyser.
--   `POST /agents/matcher/match`: Compare un CV et une offre d'emploi pour calculer un score de compatibilité.
--   `POST /agents/interview/generate`: Génère des questions d'entretien basées sur un CV et une offre.
--   `POST /agents/cover_letter/generate_pdf`: Génère une lettre de motivation en PDF.
--   `POST /agents/career_path/recommend`: Suggère des parcours de carrière basés sur un CV.
-
----
-*Ce README a été mis à jour pour refléter la structure actuelle du projet et les instructions d'installation avec Conda.*
+L'application sera alors disponible à l'adresse `http://localhost:5173`.
