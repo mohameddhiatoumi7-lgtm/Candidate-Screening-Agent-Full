@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # NueraHire - Agent de présélection des candidats
 
 NueraHire est une plateforme intelligente conçue pour rationaliser le processus de recrutement pour les recruteurs et améliorer l'expérience de recherche d'emploi pour les candidats. La plateforme s'appuie sur une architecture à base d'agents pour automatiser des tâches telles que l'analyse de CV, la mise en correspondance de postes et la génération de contenu.
@@ -88,3 +89,6 @@ La plateforme NueraHire est construite sur une architecture de microservices mod
     ```
 
 L'application sera alors disponible à l'adresse `http://localhost:5173`.
+=======
+# screening-candidat-agent
+>>>>>>> d51d870c01ce8c950208cc9376a36ee25a10a29c
