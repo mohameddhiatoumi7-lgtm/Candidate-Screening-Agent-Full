@@ -31,7 +31,7 @@ export default function MatchingPage() {
       console.log("🔍 Envoi du CV ID:", cvId);
 
       // ✅ Correction : l'ID doit être dans le chemin (pas en query string)
-      const res = await fetch(`https://leota-unmasticated-undilatorily.ngrok-free.dev/app2/api/match/${encodeURIComponent(cvId)}`, {
+      const res = await fetch(`/api/external/app2/match/${encodeURIComponent(cvId)}`, {
         method: "GET",
         headers: { "Content-Type": "application/json" },
       });
