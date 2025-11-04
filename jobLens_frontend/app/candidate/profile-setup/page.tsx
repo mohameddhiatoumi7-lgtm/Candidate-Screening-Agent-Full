@@ -10,37 +10,66 @@ import { useSearchParams } from "next/navigation";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Terminal } from "lucide-react";
 
-function CVUploader({ onUploadSuccess }: { onUploadSuccess: (data: any) => void }) {
-  return <div>CVUploader component (à implémenter)</div>;
-}
-
-function ProfileForm({ cvData }: { cvData: any }) {
-  return <div>ProfileForm component (à implémenter)</div>;
-}
-
 export default function ProfileSetupPage() {
   const [cvJson, setCvJson] = useState<any | null>(null);
-  const [step, setStep] = useState(1);
-  const [cvData, setCvData] = useState<any | null>(null);
+  const [user, setUser] = useState<any | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
   const searchParams = useSearchParams();
-  const cvError = searchParams.get('error') === 'cv_required';
+  const cvError = searchParams.get("error") === "cv_required";
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("cv_json");
-      if (stored) {
-        try {
-          setCvJson(JSON.parse(stored));
-        } catch {
-          setCvJson(null);
-        }
+      const storedCv = localStorage.getItem("cv_json");
+      const storedUser = localStorage.getItem("user");
+      if (storedCv) {
+        try { setCvJson(JSON.parse(storedCv)); } catch { setCvJson(null); }
+      }
+      if (storedUser) {
+        try { setUser(JSON.parse(storedUser)); } catch { setUser(null); }
       }
     }
   }, []);
 
-  const handleUploadSuccess = (data: any) => {
-    setCvData(data);
-    setStep(2);
+  const handleChange = (field: string, value: string) => {
+    setCvJson((prev: any) => ({
+      ...prev,
+      personal_info: { ...prev.personal_info, [field]: value || "" },
+    }));
+  };
+
+  const handleArrayChange = (section: string, index: number, key: string, value: string) => {
+    setCvJson((prev: any) => {
+      const newArray = prev[section]?.map((item: any, idx: number) =>
+        idx === index ? { ...item, [key]: value || "" } : item
+      ) || [];
+      return { ...prev, [section]: newArray };
+    });
+  };
+
+  const handleSkillChange = (index: number, value: string) => {
+    setCvJson((prev: any) => {
+      const newSkills = [...(prev.skills || [])];
+      newSkills[index] = value || "";
+      return { ...prev, skills: newSkills };
+    });
+  };
+
+  const handleUpdateProfile = async () => {
+    if (!user?._id) { alert("Aucun utilisateur trouvé."); return; }
+    setIsSaving(true);
+    try {
+      const res = await fetch(`http://localhost:8000/users/${user._id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cv_json: cvJson }),
+      });
+      if (!res.ok) throw new Error("Erreur lors de la mise à jour du profil.");
+      const updatedUser = await res.json();
+      localStorage.setItem("user", JSON.stringify(updatedUser));
+      alert("✅ Profil mis à jour !");
+    } catch (err: any) {
+      alert("❌ " + err.message);
+    } finally { setIsSaving(false); }
   };
 
   if (!cvJson) {
@@ -48,13 +77,15 @@ export default function ProfileSetupPage() {
       <div className="w-full max-w-2xl mx-auto mt-12">
         <Card className="p-8 text-center">
           <h2 className="text-2xl font-bold mb-4">Aucun CV trouvé</h2>
-          <p className="text-muted-foreground mb-4">Veuillez d'abord uploader votre CV pour voir votre profil ici.</p>
+          <p className="text-muted-foreground mb-4">
+            Veuillez d'abord uploader votre CV pour voir votre profil ici.
+          </p>
         </Card>
       </div>
     );
   }
 
-  const { personal_info, summary, education, experience, skills, certifications, languages, projects } = cvJson;
+  const { personal_info, education, experience, skills, certifications, languages, projects } = cvJson;
 
   return (
     <div className="container mx-auto py-12">
@@ -68,46 +99,37 @@ export default function ProfileSetupPage() {
         </Alert>
       )}
 
-      {step === 1 && <CVUploader onUploadSuccess={handleUploadSuccess} />}
-      {step === 2 && <ProfileForm cvData={cvData} />}
-
       <div className="w-full max-w-4xl mx-auto space-y-8 mt-8">
         <div className="text-center">
-          <h2 className="text-3xl font-bold">Mon CV</h2>
-          <p className="text-muted-foreground">Voici les informations extraites de votre CV.</p>
+          <h2 className="text-3xl font-bold">Mon Profil</h2>
+          <p className="text-muted-foreground">Vous pouvez modifier vos informations personnelles et les enregistrer.</p>
         </div>
 
-        {/* Infos personnelles */}
+        {/* Informations personnelles */}
         <Card className="p-6">
-          <h3 className="text-xl font-semibold mb-4">Informations personnelles</h3>
+          <h3 className="text-xl font-bold mb-4">Informations personnelles</h3>
           <div className="grid md:grid-cols-2 gap-4">
-            <div><Label>Nom</Label><Input value={personal_info?.name || ''} disabled /></div>
-            <div><Label>Email</Label><Input value={personal_info?.email || ''} disabled /></div>
-            <div><Label>Téléphone</Label><Input value={personal_info?.phone || ''} disabled /></div>
-            <div><Label>Adresse</Label><Input value={personal_info?.address || ''} disabled /></div>
-            <div><Label>LinkedIn</Label><Input value={personal_info?.linkedin || ''} disabled /></div>
-            <div><Label>GitHub</Label><Input value={personal_info?.github || ''} disabled /></div>
+            {["name","email","phone","address","linkedin","github"].map(field => (
+              <div key={field}>
+                <Label className="font-bold">{field.charAt(0).toUpperCase()+field.slice(1)}</Label>
+                <Input value={personal_info?.[field]||""} onChange={(e)=>handleChange(field,e.target.value)} />
+              </div>
+            ))}
           </div>
         </Card>
 
-        {/* Résumé */}
-        {summary && (
-          <Card className="p-6">
-            <h3 className="text-xl font-semibold mb-4">Résumé</h3>
-            <Textarea value={summary} disabled />
-          </Card>
-        )}
-
         {/* Expérience */}
-        {experience && experience.length > 0 && (
+        {experience?.length>0 && (
           <Card className="p-6">
-            <h3 className="text-xl font-semibold mb-4">Expérience</h3>
+            <h3 className="text-xl font-bold mb-4">Expérience</h3>
             <div className="space-y-4">
-              {experience.map((exp: any, idx: number) => (
-                <div key={idx} className="p-4 border rounded-lg">
-                  <div className="font-semibold">{exp.title} - {exp.company}</div>
-                  <div className="text-sm text-muted-foreground">{exp.location} | {exp.start_date} - {exp.end_date}</div>
-                  <div className="mt-2">{exp.responsibilities}</div>
+              {experience.map((exp: any, idx:number)=>(
+                <div key={idx} className="p-4 border rounded-lg grid gap-2">
+                  {["title","company","location","start_date","end_date","responsibilities"].map(key=>(
+                    key==="responsibilities"?
+                    <Textarea key={key} value={exp[key]||""} onChange={e=>handleArrayChange("experience",idx,key,e.target.value)} />:
+                    <Input key={key} value={exp[key]||""} onChange={e=>handleArrayChange("experience",idx,key,e.target.value)} className="font-bold"/>
+                  ))}
                 </div>
               ))}
             </div>
@@ -115,31 +137,17 @@ export default function ProfileSetupPage() {
         )}
 
         {/* Formation */}
-        {education && education.length > 0 && (
+        {education?.length>0 && (
           <Card className="p-6">
-            <h3 className="text-xl font-semibold mb-4">Formation</h3>
+            <h3 className="text-xl font-bold mb-4">Formation</h3>
             <div className="space-y-4">
-              {education.map((edu: any, idx: number) => (
-                <div key={idx} className="p-4 border rounded-lg">
-                  <div className="font-semibold">{edu.degree} - {edu.school}</div>
-                  <div className="text-sm text-muted-foreground">{edu.start_year} - {edu.end_year}</div>
-                  <div className="mt-2">{edu.details}</div>
-                </div>
-              ))}
-            </div>
-          </Card>
-        )}
-
-        {/* Projets */}
-        {projects && projects.length > 0 && (
-          <Card className="p-6">
-            <h3 className="text-xl font-semibold mb-4">Projets</h3>
-            <div className="space-y-4">
-              {projects.map((proj: any, idx: number) => (
-                <div key={idx} className="p-4 border rounded-lg">
-                  <div className="font-semibold">{proj.name}</div>
-                  <div className="text-sm text-muted-foreground">{proj.technologies}</div>
-                  <div className="mt-2">{proj.description}</div>
+              {education.map((edu:any,idx:number)=>(
+                <div key={idx} className="p-4 border rounded-lg grid gap-2">
+                  {["degree","school","start_year","end_year","details"].map(key=>(
+                    key==="details"?
+                    <Textarea key={key} value={edu[key]||""} onChange={e=>handleArrayChange("education",idx,key,e.target.value)} />:
+                    <Input key={key} value={edu[key]||""} onChange={e=>handleArrayChange("education",idx,key,e.target.value)} className="font-bold"/>
+                  ))}
                 </div>
               ))}
             </div>
@@ -147,26 +155,27 @@ export default function ProfileSetupPage() {
         )}
 
         {/* Compétences */}
-        {skills && skills.length > 0 && (
+        {skills?.length>0 && (
           <Card className="p-6">
-            <h3 className="text-xl font-semibold mb-4">Compétences</h3>
+            <h3 className="text-xl font-bold mb-4">Compétences</h3>
             <div className="flex flex-wrap gap-2">
-              {skills.map((skill: string, idx: number) => (
-                <Badge key={idx} variant="secondary">{skill}</Badge>
+              {skills.map((skill:string|null,idx:number)=>(
+                <Input key={idx} value={skill||""} onChange={e=>handleSkillChange(idx,e.target.value)} className="w-auto flex-shrink"/>
               ))}
             </div>
           </Card>
         )}
 
         {/* Certifications */}
-        {certifications && certifications.length > 0 && (
+        {certifications?.length>0 && (
           <Card className="p-6">
-            <h3 className="text-xl font-semibold mb-4">Certifications</h3>
-            <div className="space-y-4">
-              {certifications.map((cert: any, idx: number) => (
-                <div key={idx} className="p-4 border rounded-lg">
-                  <div className="font-semibold">{cert.name}</div>
-                  <div className="text-sm text-muted-foreground">{cert.date}</div>
+            <h3 className="text-xl font-bold mb-4">Certifications</h3>
+            <div className="space-y-2">
+              {certifications.map((cert:any,idx:number)=>(
+                <div key={idx} className="flex flex-wrap gap-2">
+                  {["name","description","technologies"].map(key=>(
+                    <Input key={key} value={cert[key]??""} onChange={e=>handleArrayChange("certifications",idx,key,e.target.value)} className="w-auto flex-shrink"/>
+                  ))}
                 </div>
               ))}
             </div>
@@ -174,19 +183,44 @@ export default function ProfileSetupPage() {
         )}
 
         {/* Langues */}
-        {languages && languages.length > 0 && (
+        {languages?.length>0 && (
           <Card className="p-6">
-            <h3 className="text-xl font-semibold mb-4">Langues</h3>
-            <div className="space-y-4">
-              {languages.map((lang: any, idx: number) => (
-                <div key={idx} className="p-4 border rounded-lg">
-                  <div className="font-semibold">{lang.language}</div>
-                  <div className="text-sm text-muted-foreground">{lang.level}</div>
+            <h3 className="text-xl font-bold mb-4">Langues</h3>
+            <div className="space-y-2">
+              {languages.map((lang:any,idx:number)=>(
+                <div key={idx} className="flex flex-wrap gap-2">
+                  {["language","level"].map(key=>(
+                    <Input key={key} value={lang[key]??""} onChange={e=>handleArrayChange("languages",idx,key,e.target.value)} className="w-auto flex-shrink"/>
+                  ))}
                 </div>
               ))}
             </div>
           </Card>
         )}
+
+        {/* Projets */}
+        {projects?.length>0 && (
+          <Card className="p-6">
+            <h3 className="text-xl font-bold mb-4">Projets</h3>
+            <div className="space-y-4">
+              {projects.map((proj:any,idx:number)=>(
+                <div key={idx} className="p-4 border rounded-lg grid gap-2">
+                  {["name","description","technologies"].map(key=>(
+                    key==="description"?
+                    <Textarea key={key} value={proj[key]??""} onChange={e=>handleArrayChange("projects",idx,key,e.target.value)} />:
+                    <Input key={key} value={proj[key]??""} onChange={e=>handleArrayChange("projects",idx,key,e.target.value)} className="font-bold"/>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </Card>
+        )}
+
+        <div className="mt-6 flex justify-end">
+          <Button onClick={handleUpdateProfile} disabled={isSaving}>
+            {isSaving ? "Enregistrement..." : "💾 Mettre à jour le profil"}
+          </Button>
+        </div>
       </div>
     </div>
   );

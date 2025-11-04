@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { Menu, X, Home, Briefcase, User, TrendingUp, LogOut } from "lucide-react"
+import { Menu, X, Home, Briefcase, User, LogOut, CheckCircle } from "lucide-react" // ✅ ajout icône
 
 interface CandidateSidebarProps {
   activeTab: string
@@ -20,10 +20,12 @@ export default function CandidateSidebar({ activeTab, setActiveTab, isOpen, setI
   }
 
   const menuItems = [
-    { id: "dashboard", label: "Dashboard", icon: Home },
-    { id: "jobs", label: "Job Opportunities", icon: Briefcase },
-    { id: "career", label: "Career Growth", icon: TrendingUp },
-    { id: "profile", label: "My Profile", icon: User },
+    { id: "dashboard", label: "Dashboard", icon: Home, href: "/candidate/dashboard" },
+    { id: "profile", label: "My Profile", icon: User, href: "/candidate/profile-setup" },
+    { id: "global-questions", label: "Global Questions", icon: Home, href: "/candidate/global-questions" },
+    { id: "skill-questions", label: "Skill-based Questions", icon: Briefcase, href: "/candidate/skill-questions" },
+    { id: "jobs", label: "Job Opportunities", icon: Briefcase, href: "/candidate/jobs" },
+    { id: "matched", label: "Matched Opportunities", icon: CheckCircle, href: "/candidate/matching" }, // ✅ nouvelle entrée
   ]
 
   return (
@@ -52,52 +54,31 @@ export default function CandidateSidebar({ activeTab, setActiveTab, isOpen, setI
           </Link>
 
           {/* Navigation */}
-          <nav className="flex-1 space-y-2">
+          <nav className="flex flex-col gap-2">
             {menuItems.map((item) => {
-              const Icon = item.icon;
-              // Use a direct link for the profile page
-              if (item.id === 'profile') {
-                return (
-                  <Link
-                    key={item.id}
-                    href="/candidate/profile-setup"
-                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
-                      activeTab === item.id
-                        ? "bg-primary text-primary-foreground"
-                        : "text-sidebar-foreground hover:bg-sidebar-accent/20"
-                    }`}
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <Icon size={20} />
-                    <span className="font-medium">{item.label}</span>
-                  </Link>
-                )
-              }
-              // Keep buttons for other tab-based items
-              if (item.id === 'jobs') {
-                return (
-                  <Link
-                    key={item.id}
-                    href="/candidate/jobs"
-                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
-                      activeTab === item.id
-                        ? "bg-primary text-primary-foreground"
-                        : "text-sidebar-foreground hover:bg-sidebar-accent/20"
-                    }`}
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <Icon size={20} />
-                    <span className="font-medium">{item.label}</span>
-                  </Link>
-                )
-              }
+              const Icon = item.icon
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+                    activeTab === item.id
+                      ? "bg-primary text-primary-foreground"
+                      : "text-sidebar-foreground hover:bg-sidebar-accent/20"
+                  }`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  <Icon size={20} />
+                  <span className="font-medium">{item.label}</span>
+                </Link>
+              )
             })}
           </nav>
 
           {/* Logout */}
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sidebar-foreground hover:bg-destructive/10 transition-colors"
+            className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sidebar-foreground hover:bg-destructive/10 transition-colors mt-auto"
           >
             <LogOut size={20} />
             <span className="font-medium">Logout</span>

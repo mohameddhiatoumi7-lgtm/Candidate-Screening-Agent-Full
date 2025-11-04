@@ -1,44 +1,42 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException, Body
 from pydantic import Field
-import json
-from app.orchestrator.crew_tasks import JobParserTask
+import json, os
+from datetime import datetime
+from bson import ObjectId
+from typing import List, Optional
+from fpdf import FPDF
+
+from app.orchestrator.crew_tasks import JobParserTask, CoverLetterTask
 from app.core.database import db, obj_id_to_str
 from app.schemas.job_schema import JobOffer
-from typing import List, Optional
 from app.schemas.user_schema import PyObjectId
-from bson import ObjectId
-import datetime
-
-# Import the agent
-from app.agents.cover_letter import CoverLetterAgent
-
-# Model for creating a job, which is just JobOffer without the ID
-class JobOfferCreate(JobOffer):
-    id: Optional[PyObjectId] = Field(None, alias="_id")
 
 router = APIRouter(prefix="/jobs", tags=["Jobs"])
-
 job_task = JobParserTask()
 
+# ✅ Créer une nouvelle offre d’emploi
 @router.post("/", response_model=JobOffer)
-async def create_job_offer(job: JobOfferCreate = Body(...)):
+async def create_job_offer(job: JobOffer = Body(...)):
     """
     Create a new job offer and save it to the database.
     """
     job_dict = job.dict()
+    job_dict["created_at"] = datetime.utcnow()
     result = await db.job_offers.insert_one(job_dict)
     created_job = await db.job_offers.find_one({"_id": result.inserted_id})
     return obj_id_to_str(created_job)
 
+# ✅ Récupérer toutes les offres d’emploi
 @router.get("/", response_model=List[JobOffer])
 async def get_all_jobs():
     """
-    Get all job offers from the database.
+    Get all job offers from the database (latest first).
     """
-    jobs_cursor = db.job_offers.find().limit(200)
+    jobs_cursor = db.job_offers.find().sort("created_at", -1).limit(200)
     jobs = await jobs_cursor.to_list(length=200)
     return obj_id_to_str(jobs)
 
+# ✅ Récupérer une offre spécifique
 @router.get("/{job_id}", response_model=JobOffer)
 async def get_job_by_id(job_id: str):
     """
@@ -49,39 +47,59 @@ async def get_job_by_id(job_id: str):
         raise HTTPException(status_code=404, detail="Job offer not found")
     return obj_id_to_str(job)
 
-@router.post("/{job_id}/apply")
-async def apply_for_job(job_id: str, candidate_email: str = Body(..., embed=True)):
+# ✅ Génération de lettre de motivation depuis une offre (sans postuler)
+@router.post("/{job_id}/generate-cover-letter")
+async def generate_cover_letter_from_job(job_id: str, body: dict):
     """
-    Apply for a job, record the application, and generate a cover letter.
+    Generate a cover letter using a job offer + cv_json
+    (no need to create a job application yet).
     """
-    # 1. Fetch Job and Candidate data
     job = await db.job_offers.find_one({"_id": ObjectId(job_id)})
     if not job:
-        raise HTTPException(status_code=404, detail="Job not found.")
+        raise HTTPException(status_code=404, detail="Job offer not found")
 
-    # Assuming the parsed CV is stored in 'parsed_cvs' with the user's email
-    candidate_cv = await db.parsed_cvs.find_one({"personal_info.email": candidate_email})
-    if not candidate_cv:
-        raise HTTPException(status_code=404, detail=f"CV for candidate {candidate_email} not found.")
+    cv_json = body.get("cv_json")
+    if not cv_json:
+        raise HTTPException(status_code=400, detail="Missing CV JSON data")
 
-    # 2. Record the application
-    application_data = {
-        "job_id": ObjectId(job_id),
-        "candidate_email": candidate_email,
-        "application_date": datetime.datetime.utcnow()
-    }
-    await db.job_applications.insert_one(application_data)
+    # 🧩 Convertir tout en format JSON-safe (datetime, ObjectId, etc.)
+    def make_json_safe(obj):
+        if isinstance(obj, ObjectId):
+            return str(obj)
+        elif isinstance(obj, datetime):
+            return obj.isoformat()
+        elif isinstance(obj, dict):
+            return {k: make_json_safe(v) for k, v in obj.items()}
+        elif isinstance(obj, list):
+            return [make_json_safe(v) for v in obj]
+        return obj
 
-    # 3. Activate Cover Letter Agent
-    cover_letter_agent = CoverLetterAgent()
-    generated_letter = cover_letter_agent.generate_letter(cv_json=candidate_cv, job_json=job)
+    job = make_json_safe(job)
+    cv_json = make_json_safe(cv_json)
+
+    # Génération via ton agent CoverLetterTask
+    cover_letter_task = CoverLetterTask()
+    cover_letter = cover_letter_task.run(cv_json, job)
+
+    # Sauvegarde en PDF
+    os.makedirs("./exports", exist_ok=True)
+    pdf = FPDF()
+    pdf.add_page()
+    pdf.set_font("Arial", size=12)
+    # ✅ Conversion texte pour éviter les erreurs Unicode
+    safe_text = cover_letter.encode("latin-1", "replace").decode("latin-1")
+    pdf.multi_cell(0, 10, safe_text)
+    pdf_file = f"generated_cover_letter_{job_id}.pdf"
+    pdf.output(f"./exports/{pdf_file}")
 
     return {
-        "message": "Application successful!",
-        "cover_letter": generated_letter
+        "cover_letter": cover_letter,
+        "pdf_path": f"/exports/{pdf_file}",
+        "message": "Cover letter generated successfully from job offer."
     }
 
 
+# ✅ Parser un fichier JSON contenant plusieurs jobs
 @router.post("/parse")
 async def parse_job(job_file: UploadFile = File(...)):
     """

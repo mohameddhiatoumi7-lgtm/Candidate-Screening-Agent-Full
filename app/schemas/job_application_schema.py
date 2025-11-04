@@ -3,6 +3,7 @@ from typing import Optional
 from bson import ObjectId
 from app.schemas.job_schema import JobOffer
 from pydantic_core import core_schema
+from datetime import datetime
 
 class PyObjectId(ObjectId):
     @classmethod
@@ -44,6 +45,8 @@ class JobApplication(BaseModel):
     cv_path: Optional[str] = None
     job_offer: JobOffer
     cv_json: Optional[dict] = None
+    motivation_text: Optional[str] = None  # 🔥 Nouveau champ
+    created_at: Optional[datetime] = None
 
     model_config = {
         "validate_by_name": True,

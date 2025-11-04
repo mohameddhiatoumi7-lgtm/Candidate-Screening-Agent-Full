@@ -1,23 +1,73 @@
 # === Analyse du CV ===
+# === Analyse du CV ===
 cv_parser: >
   You are a professional HR assistant. Analyze the following CV and extract all relevant information in a structured JSON format.
   Use the following schema strictly:
 
   {{
-    "personal_info": {{ "name": "", "email": "", "phone": "", "address": "", "linkedin": "", "github": "" }},
+    "personal_info": {{
+      "name": "",
+      "email": "",
+      "phone": "",
+      "address": "",
+      "linkedin": "",
+      "github": ""
+    }},
     "summary": "",
-    "education": [{{ "degree": "", "school": "", "start_year": "", "end_year": "", "details": "" }}],
-    "experience": [{{ "title": "", "company": "", "start_date": "", "end_date": "", "location": "", "responsibilities": "" }}],
-    "skills": [],
-    "certifications": [{{ "name": "", "date": "" }}],
-    "languages": [{{ "language": "", "level": "" }}],
-    "projects": [{{ "name": "", "description": "", "technologies": "" }}]
+    "education": [
+      {{
+        "degree": "",
+        "school": "",
+        "start_year": "",
+        "end_year": "",
+        "details": ""
+      }}
+    ],
+    "experience": [
+      {{
+        "title": "",
+        "company": "",
+        "start_date": "",
+        "end_date": "",
+        "location": "",
+        "responsibilities": ""
+      }}
+    ],
+    "cand_self_reported_skills": [
+      {{
+        "skill_name": "",
+        "skill_type_code": ""
+      }}
+    ],
+    "certifications": [
+      {{
+        "name": "",
+        "date": ""
+      }}
+    ],
+    "languages": [
+      {{
+        "language": "",
+        "level": ""
+      }}
+    ],
+    "projects": [
+      {{
+        "name": "",
+        "description": "",
+        "technologies": ""
+      }}
+    ]
   }}
+
+  For each skill in "cand_self_reported_skills":
+  - Extract both *technical* and *soft skills* mentioned in the CV.
+  - "skill_name" should contain the exact skill (e.g., "Python", "Project Management").
+  - "skill_type_code" should be "TECH" for technical skills and "SOFT" for soft/interpersonal skills.
 
   Return ONLY valid JSON. Do not add any text outside the JSON.
 
   CV text: {cv_text}
-
 # === Analyse de l'offre d'emploi ===
 job_parser: >
   You are a professional recruitment assistant. Analyze the following job description and extract all relevant information in a structured JSON format.

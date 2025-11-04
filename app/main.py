@@ -1,6 +1,7 @@
 from fastapi import FastAPI
-from app.routes.career_booster_routes import router as career_booster_router
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+import os
 
 # Import des routes
 from app.routes.workflow_routes import router as workflow_router
@@ -17,16 +18,16 @@ from app.routes.job_application_routes import router as job_application_router
 
 app = FastAPI(title="Recrutement Intelligent 🚀", version="1.0.0")
 
-# Middleware CORS
+# --- Middleware CORS ---
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],   # Spécifier l'origine du frontend
+    allow_origins=["http://localhost:3000"],  # Origine du frontend
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Inclusion des routes
+# --- Inclusion des routes ---
 app.include_router(workflow_router, prefix="/workflow", tags=["Workflow"])
 app.include_router(cv_router, prefix="/agents/cv")
 app.include_router(job_embedding_router, prefix="/agents/job_embedding")
@@ -38,14 +39,18 @@ app.include_router(job_application_router)
 # app.include_router(matcher_router, prefix="/agents/matcher")
 # app.include_router(interview_router, prefix="/agents/interview")
 # app.include_router(feedback_router, prefix="/feedback", tags=["Feedback"])
-# app.include_router(career_booster_router)
 
+# --- 🔥 Rendre les fichiers PDF accessibles via URL ---
+exports_dir = os.path.join(os.getcwd(), "exports")
+os.makedirs(exports_dir, exist_ok=True)
+app.mount("/exports", StaticFiles(directory=exports_dir), name="exports")
+
+# --- Route racine ---
 @app.get("/")
 async def root():
     return {"message": "Bienvenue sur l'API Recrutement Intelligent 💼"}
 
+# --- Lancement du serveur ---
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)
-
-
