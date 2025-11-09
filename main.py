@@ -1,6 +1,11 @@
 from fastapi import FastAPI
 from api.routes import router
 from fastapi.middleware.cors import CORSMiddleware
+from dotenv import load_dotenv
+import uvicorn
+import os
+
+load_dotenv()
 
 app = FastAPI(
     title="CV-Job Matching API",
@@ -20,5 +25,5 @@ app.add_middleware(
 )
 
 if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8002)
+    port = int(os.getenv("PORT"))
+    uvicorn.run(app, host="0.0.0.0", port=port)
