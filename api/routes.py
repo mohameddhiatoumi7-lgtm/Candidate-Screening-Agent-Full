@@ -4,7 +4,7 @@ from typing import List
 from services.cv_services import add_cv
 from services.job_service import add_job
 #from services.db_service import ingest_jobs, ingest_cvs
-from services.matching_service import match_cv_to_jobs
+from services.matching_service import match_cv_to_jobs , match_jobs_to_cvs
 from models.models import Match
 
 router = APIRouter(prefix="/api", tags=["matching"])
@@ -38,6 +38,16 @@ def add_job_route(job: dict):
 def get_matches(cv_id: str):
     try:
         matches = match_cv_to_jobs(cv_id)
+        return matches
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get("/match/job/{job_id}", response_model=List[Match])
+def get_job_matches(job_id: str):
+    try:
+        matches = match_jobs_to_cvs(job_id)
         return matches
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
