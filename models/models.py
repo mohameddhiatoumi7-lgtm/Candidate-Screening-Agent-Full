@@ -6,6 +6,9 @@ class Job(BaseModel):
     job_offer_id: Dict[str, str]
     embedding_ready_corpus: str
     structured_extraction: Dict[str, Any]
+    title: str
+    description: str
+
 
 class CV(BaseModel):
     _id: Dict[str, str]
@@ -16,6 +19,8 @@ class CV(BaseModel):
 class Match(BaseModel):
     cv_id: str
     job_id: str
+    title: str
+    description: str
     similarity_score: float  # Cosine similarity (0-1)
     llm_explanation: str
     llm_score: int  # 0-100 from LLM

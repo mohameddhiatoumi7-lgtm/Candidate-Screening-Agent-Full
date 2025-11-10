@@ -34,6 +34,8 @@ def match_cv_to_jobs(cv_id: str) -> List[Dict]:
     matches = []
     for doc, distance in results:
         job_id = doc.metadata["id"]
+        description = doc.metadata["description"]
+        title = doc.metadata["title"]
         job_corpus = doc.page_content
         similarity_score = max(0, 1 - distance)
 
@@ -72,14 +74,18 @@ def match_cv_to_jobs(cv_id: str) -> List[Dict]:
             llm_score = 0
             explanation = raw_output
 
+        rnd = round(similarity_score, 4)
+
         matches.append({
             "cv_id": cv_id,
             "job_id": job_id,
-            "similarity_score": round(similarity_score, 4),
+            "description": description,
+            "title": title,
+            "similarity_score": rnd,
             "llm_score": llm_score,
             "llm_explanation": explanation,
             "llm_raw_output": raw_output ,
-            "final_score": (llm_score/100)*0.6 + round(similarity_score,4)*0.4
+            "final_score": (llm_score/100)*0.6 + rnd*0.4
         })
 
     # Sort by LLM score descending
@@ -95,7 +101,9 @@ def match_jobs_to_cvs(job_id: str) -> List[Dict]:
         raise ValueError(f"Job {job_id} not found.")
     
     job_corpus = job_result["documents"][0]
-    job_metadata = job_result["metadatas"][0]
+    description = job_result["metadatas"][0]["description"]
+    title = job_result["metadatas"][0]["title"]
+
 
     # Retrieve top 15 most similar CVs
     results = cv_vs.similarity_search_with_score(job_corpus, k=15)
@@ -140,15 +148,19 @@ def match_jobs_to_cvs(job_id: str) -> List[Dict]:
         except Exception:
             llm_score = 0
             explanation = raw_output
+        
+        rnd = round(similarity_score, 4)
 
         matches.append({
             "job_id": job_id,
             "cv_id": cv_id,
-            "similarity_score": round(similarity_score, 4),
+            "title": title,
+            "description": description,
+            "similarity_score": rnd,
             "llm_score": llm_score,
             "llm_explanation": explanation,
             "llm_raw_output": raw_output,
-            "final_score": (llm_score/100)*0.6 + round(similarity_score,4)*0.4
+            "final_score": (llm_score/100)*0.6 + rnd*0.4
         })
 
     # Sort by final score descending (or LLM score if you prefer)

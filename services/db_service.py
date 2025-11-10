@@ -27,6 +27,8 @@ def _flatten_job_metadata(job: Dict) -> Dict:
         "skills": to_str(struct.get("skills", [])),
         "technologies": to_str(struct.get("technologies", [])),
         "responsibilities": to_str(struct.get("responsibilities", [])),
+        "title": job["title"],
+        "description": job["description"],
     }
 
 def _flatten_cv_metadata(cv: Dict) -> Dict:
