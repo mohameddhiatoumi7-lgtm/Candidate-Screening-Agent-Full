@@ -1,0 +1,313 @@
+{
+  "cand_first_name": "Anouar",
+  "cand_last_name": "Jebri(Swiss",
+  "contact_email": [
+    "anouar.jebri@gmail.com"
+  ],
+  "contact_phone_number": "+21699201501",
+  "contact_linkedin_url": "https://www.linkedin.com/in/jebri-anouar-88aa2b219/",
+  "contact_github_url": "https://github.com/AnouarJebri",
+  "contact_portfolio_url": null,
+  "address_city": "Tunis",
+  "cand_education": [
+    {
+      "start_year": 2025,
+      "end_year": 2025,
+      "organization": "Ecole Supérieure Privée d'Ingénierie et de Technologies – ESPRIT Tunis",
+      "diploma": "Engineering Degree in Data Science (Bac+5__Final Year)",
+      "specialty": null
+    }
+  ],
+  "cand_self_reported_skills": [
+    {
+      "skill_name": "adaptability",
+      "skill_type_code": "SOFT",
+      "skill_type_label": "Soft Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "ai",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "c",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "c++",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "databases",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "deep learning",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "devops",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "distributed systems",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "docker",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "fastapi",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "firebase",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "git",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "grafana",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "java",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "jenkins",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "management",
+      "skill_type_code": "SOFT",
+      "skill_type_label": "Soft Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "mlops",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "nlp",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "nosql",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "prometheus",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "prompt engineering",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "python",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "recruiting",
+      "skill_type_code": "SOFT",
+      "skill_type_label": "Soft Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "reliability",
+      "skill_type_code": "SOFT",
+      "skill_type_label": "Soft Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "scikit-learn",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "software development",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "spring boot",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "sql",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "teamwork",
+      "skill_type_code": "SOFT",
+      "skill_type_label": "Soft Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "tensorflow",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "testing",
+      "skill_type_code": "TECH",
+      "skill_type_label": "Technical Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    },
+    {
+      "skill_name": "training",
+      "skill_type_code": "SOFT",
+      "skill_type_label": "Soft Skill",
+      "skill_level": 1,
+      "skill_level_code": "BEG",
+      "skill_level_label": "Beginner"
+    }
+  ],
+  "cand_certifications_details": [
+    {
+      "name": "ISTQB CTFL",
+      "issuer": "",
+      "date_obtained": null,
+      "verification_url": ""
+    }
+  ],
+  "cand_professional_experience": [
+    {
+      "title": "AI Intern / Early Team Member",
+      "company": "VALUE (with ESPRIT) Tunisia",
+      "start_date": "2025-01-01",
+      "end_date": "2025-06-01",
+      "description": null,
+      "skills_used": []
+    },
+    {
+      "title": "AI Project Collaborator",
+      "company": "Clevory Training Tunisia",
+      "start_date": "2024-01-01",
+      "end_date": "2024-06-01",
+      "description": null,
+      "skills_used": []
+    },
+    {
+      "title": "Software Engineering Intern",
+      "company": "Brain Tumor Classifier (Deep Learning)\nowner",
+      "start_date": "2024-01-01",
+      "end_date": "2024-06-01",
+      "description": null,
+      "skills_used": []
+    }
+  ]
+}

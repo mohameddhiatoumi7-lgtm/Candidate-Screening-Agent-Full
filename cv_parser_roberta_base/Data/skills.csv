@@ -1,0 +1,549 @@
+skill
+Computer Architecture
+Digital Logic Design
+Operating Systems
+Microprocessors
+Embedded Systems
+C
+C++
+Assembly Language
+VHDL
+Verilog
+Circuit Design
+Computer Networks
+Linux
+System Programming
+FPGA
+Hardware Design
+Power Management
+Device Drivers
+Performance Tuning
+Software Development
+Agile Methodologies
+Scrum
+Version Control
+Git
+Java
+Python
+C#
+Software Testing
+Unit Testing
+Integration Testing
+Continuous Integration
+UML
+Design Patterns
+Software Architecture
+REST APIs
+Databases
+DevOps
+SDLC
+Object-Oriented Design
+Requirement Analysis
+IT Infrastructure
+Network Management
+Database Administration
+IT Support
+Scripting
+Bash
+PowerShell
+System Administration
+Cloud Computing
+ITIL
+Information Security
+Project Management
+Technical Support
+DNS
+DHCP
+IT Compliance
+Windows Server
+Linux Administration
+VMware
+Active Directory
+Algorithms
+Data Structures
+Programming Languages
+Computational Theory
+Database Systems
+Machine Learning
+Artificial Intelligence
+AI
+Cryptography
+Compiler Design
+Theory of Computation
+Distributed Systems
+Parallel Computing
+Business Intelligence
+BI
+ERP Systems
+Systems Analysis
+System Design
+Database Management
+Enterprise Architecture
+SQL
+CRM Systems
+Business Process Modeling
+SAP
+Oracle
+Data Warehousing
+Decision Support Systems
+IT Governance
+Network Security
+Ethical Hacking
+Penetration Testing
+Firewalls
+IDS
+IPS
+Incident Response
+Risk Assessment
+Security Policies
+SIEM
+Vulnerability Assessment
+Malware Analysis
+Digital Forensics
+SOC Tools
+Linux Security
+Security+ Certification
+CEH
+OSCP
+NIST
+ISO 27001
+ISO/IEC 27001
+ETL
+Big Data
+Hadoop
+Spark
+Kafka
+NoSQL
+Data Pipelines
+Airflow
+AWS Glue
+Data Lakes
+Data Modeling
+Hive
+Scala
+Deep Learning
+Natural Language Processing
+NLP
+Computer Vision
+Reinforcement Learning
+TensorFlow
+PyTorch
+Scikit-learn
+AI Ethics
+Mathematics
+Probability
+Linear Algebra
+Neural Networks
+Data Analysis
+ML Algorithms
+Model Deployment
+Pandas
+NumPy
+Model Optimization
+MLOps
+AWS SageMaker
+Azure ML
+Docker
+Kubernetes
+k8s
+Cloud Platforms
+AWS
+Amazon Web Services
+Azure
+Microsoft Azure
+Google Cloud
+GCP
+Cloud Security
+Serverless
+Terraform
+CI/CD
+Cloud Networking
+Cloud Storage
+Cloud Architecture
+Load Balancing
+Monitoring Tools
+CloudFormation
+Jenkins
+GitLab CI
+Ansible
+Prometheus
+Grafana
+Log Management
+Configuration Management
+Infrastructure as Code
+IaC
+Automation
+Networking Basics
+Security in DevOps
+Agile
+Lean
+TCP/IP
+Routing Protocols
+Switching
+Firewall Configuration
+Subnetting
+Network Monitoring Tools
+LAN
+WAN
+OSI Model
+BGP
+Cisco Devices
+Juniper
+Wireshark
+VPNs
+VoIP
+QoS
+IPv4
+IPv6
+Network Troubleshooting
+Systems Integration
+Model-Based Systems Engineering
+Disaster Recovery
+Virtualization
+HTML
+CSS
+JavaScript
+JS
+React
+Angular
+Vue.js
+Node.js
+Express.js
+PHP
+Django
+Flask
+Ruby on Rails
+GraphQL
+Frontend Design
+Backend Development
+MySQL
+MongoDB
+UI
+UX
+Responsive Design
+Web Security
+Kotlin
+Swift
+Objective-C
+ObjC
+React Native
+Flutter
+Dart
+iOS SDK
+Android SDK
+Mobile UI
+Mobile UX
+API Integration
+Firebase
+SQLite
+Mobile Security
+Testing
+JUnit
+Espresso
+XCTest
+Performance Optimization
+Play Store
+App Store
+Unity
+Unreal Engine
+Game Physics
+Computer Graphics
+OpenGL
+DirectX
+3D Modeling
+Shaders
+Animation
+Game AI
+Sound Design
+Networking for Games
+Multiplayer Game Development
+Game Testing
+Level Design
+Cross-platform Development
+Solidity
+Ethereum
+Smart Contracts
+Web3.js
+Truffle
+Ganache
+IPFS
+Consensus Algorithms
+Hyperledger
+Bitcoin Protocol
+DApps
+Blockchain Architecture
+Private Blockchains
+Public Blockchains
+Gas Optimization
+Microcontrollers
+RTOS
+Embedded C
+I2C
+SPI
+UART
+ARM Cortex
+Firmware Development
+Linux Kernel
+PCB Design
+Sensor Integration
+IoT Basics
+Debugging with Oscilloscope
+IoT Protocols
+MQTT
+CoAP
+Arduino
+ESP32
+Raspberry Pi
+Node-RED
+Cloud IoT Platforms
+AWS IoT
+Azure IoT
+Wireless Technologies
+BLE
+Zigbee
+LoRa
+Data Logging
+IoT Security
+Edge Computing
+Firmware Updates OTA
+ROS
+Robot Operating System
+Control Systems
+Sensor Fusion
+Kinematics
+SLAM
+Path Planning
+Actuators
+Simulators
+Gazebo
+PID Control
+MATLAB
+Real-Time Programming
+UI Design
+UX Design
+Human Factors
+Interaction Design
+User Research
+Prototyping
+Wireframing
+Usability Testing
+Front-end Development
+Accessibility Standards
+WCAG
+Cognitive Psychology
+Design Thinking
+Figma
+Sketch
+User-Centered Design
+Information Architecture
+Disk Imaging
+Data Recovery
+Memory Forensics
+Chain of Custody
+FTK
+EnCase
+File Systems
+OS Artifacts
+Log Analysis
+Network Forensics
+Reverse Engineering
+Legal Standards
+Ethical Standards
+R
+Biopython
+Next Generation Sequencing
+NGS
+Genomic Data Analysis
+Sequence Alignment
+Databases
+GenBank
+PDB
+BLAST
+Bioinformatics Algorithms
+Data Visualization
+Statistical Analysis
+Biostatistics
+Qiskit
+Quantum Algorithms
+Quantum Mechanics
+Quantum Gates
+Quantum Circuits
+IBM Q Experience
+Quantum Cryptography
+Superposition
+Entanglement
+Quantum Error Correction
+TensorFlow Quantum
+Quantum Annealing
+ARKit
+ARCore
+OpenXR
+VR SDKs
+3D Interaction
+Motion Tracking
+UX for AR
+UX for VR
+Rendering Optimization
+HMDs
+Head Mounted Displays
+Electronic Health Records
+EHR
+HL7
+FHIR
+Medical Terminologies
+SNOMED CT
+ICD-10
+Data Privacy
+HIPAA
+Healthcare Analytics
+Health IT Standards
+Clinical Decision Support Systems
+CDSS
+GIS Software
+ArcGIS
+QGIS
+Remote Sensing
+Spatial Databases
+Geospatial Analysis
+Cartography
+PostGIS
+Geostatistics
+Map Design
+Satellite Imagery
+GPS
+LIDAR
+Coordinate Systems
+Web Mapping
+Leaflet
+Mapbox
+Geocoding
+Quantitative Modeling
+Stochastic Calculus
+Monte Carlo Simulation
+Financial Econometrics
+Excel VBA
+Bloomberg Terminal
+Magento
+Shopify
+WooCommerce
+Payment Gateway Integration
+Cart Systems
+SEO
+Search Engine Optimization
+Analytics
+Security Compliance
+PCI DSS
+A/B Testing
+Digital Marketing
+Mobile Commerce
+Inventory Management Systems
+Multimedia Programming
+Video Encoding
+Audio Processing
+Streaming Technologies
+Image Processing
+Adobe Suite
+3D Rendering
+Digital Signal Processing
+DSP
+Digital Asset Management
+DAM
+Compression Algorithms
+Spring Boot
+FastAPI
+NEO4J
+PLSQL
+Prompt engineering
+Web scraping
+Symfony
+Wordpress
+ELK
+Elasticsearch
+Logstash
+Kibana
+Suricata
+Wazuh
+Packet Tracer
+Threat Intelligence
+MITRE ATT&CK
+Cloud Security Posture Management
+CSPM
+Zero Trust Architecture
+Container Security
+Secure Coding Practices
+OWASP Top 10
+Splunk
+Burp Suite
+Metasploit
+Nmap
+CloudTrail
+AWS GuardDuty
+Azure Sentinel
+GCP Security Command Center
+Kali Linux
+Red Team
+Blue Team
+SOC Operations
+Threat Hunting
+Cloud-Native Security
+DevSecOps
+Infrastructure Security
+Application Security
+AppSec
+PKI
+Certificate Management
+SSO
+Identity Management
+Azure DevOps
+GitHub Actions
+CircleCI
+ArgoCD
+Helm
+Service Mesh
+Istio
+Linkerd
+Cloud Cost Optimization
+FinOps
+AWS Lambda
+Azure Functions
+Google Cloud Functions
+Serverless Framework
+AWS ECS
+AWS EKS
+Azure AKS
+GKE
+OpenStack
+Proxmox
+Hyper-V
+VirtualBox
+KVM
+VMware NSX
+VMware vSAN
+Nutanix
+SD-WAN
+MPLS
+Network Automation
+Cisco ACI
+Juniper Junos
+Palo Alto Firewalls
+Check Point
+F5 BIG-IP
+Zscaler
+Cloudflare
+Akamai
+Wireless Security
+RFID Security
+OT Security
+SCADA Security
+Industrial IoT Security
+IIoT Security
+5G Security
+Network Function Virtualization
+NFV
+Software Defined Networking
+SDN
+Network Coding
+Low-Level Networking
+eBPF
+Network Performance Optimization
+Quantum Networking
