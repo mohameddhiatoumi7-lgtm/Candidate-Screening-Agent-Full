@@ -1,4 +1,4 @@
-# CV Parsing API (FastAPI Version)
+# CV Parsing API 
 
 This is a FastAPI-based backend API that allows users to upload CVs in PDF format. The application processes the uploaded file and extracts structured information such as name, email, skills, education, and experience using advanced NLP techniques, including a fine-tuned spaCy NER model.
 
