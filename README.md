@@ -1,6 +1,6 @@
 # Candidate Screening Agent
 
-Plateforme intelligente de présélection de candidats (**NueraHire / JobLens**) : analyse de CV, mise en correspondance CV ↔ offres d'emploi et assistance au recrutement grâce à des agents IA.
+Plateforme intelligente de présélection de candidats (**JobLens**) : analyse de CV, mise en correspondance CV ↔ offres d'emploi et assistance au recrutement grâce à des agents IA.
 
 Ce dépôt regroupe trois modules indépendants.
 
