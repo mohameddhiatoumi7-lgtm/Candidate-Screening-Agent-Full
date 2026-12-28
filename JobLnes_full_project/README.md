@@ -3,7 +3,7 @@
 
 NueraHire est une plateforme intelligente conçue pour rationaliser le processus de recrutement pour les recruteurs et améliorer l'expérience de recherche d'emploi pour les candidats. La plateforme s'appuie sur une architecture à base d'agents pour automatiser des tâches telles que l'analyse de CV, la mise en correspondance de postes et la génération de contenu.
 
-## Scénarios d'utilisation
+## Fonctionnalités:
 
 ### Pour les candidats
 
