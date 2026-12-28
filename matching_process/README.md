@@ -1,6 +1,6 @@
 # CV-Job Matching Pipeline (RAG + Hybrid Scoring)
 
-This project implements an **AI-powered candidate-to-job matching system** using **retrieval-augmented generation (RAG)** combined with **vector similarity** and **LLM scoring**. It efficiently ranks job offers for a candidate based on both **embedding similarity** and **LLM evaluation of skills and experience**.
+ An **AI-powered candidate-to-job matching system** using **Retrieval-Augmented Generation (RAG)** combined with **Vector Similarity** and **LLM Scoring**. It efficiently ranks job offers for a candidate based on both **Embedding Similarity** and **LLM Evaluation of Skills and Experience**.
 
 ---
 
