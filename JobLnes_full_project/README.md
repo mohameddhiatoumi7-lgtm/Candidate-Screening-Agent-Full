@@ -41,27 +41,41 @@ NueraHire est une plateforme intelligente conçue pour rationaliser le processus
 
 ## Architecture
 
-La plateforme NueraHire est construite sur une architecture de microservices moderne :
+La plateforme NueraHire repose sur une architecture à base d'agents :
 
-*   **Backend :** Développé en Python à l'aide du framework FastAPI, le backend est responsable de la logique métier principale, de l'orchestration des agents et du service des API RESTful.
-*   **Frontend :** Développé en TypeScript à l'aide de la bibliothèque React, le frontend offre une interface utilisateur riche et interactive pour les candidats et les recruteurs.
-*   **Agents :** Le cœur de la plateforme est constitué d'une suite d'agents intelligents, chacun étant responsable d'une tâche spécifique (par exemple, analyse de CV, analyse de description de poste, mise en correspondance, etc.). Ces agents sont construits à l'aide de bibliothèques Python telles que NLTK, spaCy et scikit-learn.
-*   **Base de données :** MongoDB est utilisé comme base de données principale pour stocker les données des utilisateurs, les informations sur les postes et d'autres données d'application.
+*   **Backend :** Python / FastAPI (`app/`). Il porte la logique métier, l'orchestration des agents (CrewAI) et les API REST (CV, offres, matching, lettres de motivation, entretiens, parcours de carrière, tableau de bord recruteur, etc.).
+*   **Frontend :** Next.js / React / TypeScript (`joblens_frontend/`), avec une interface pour les candidats et pour les recruteurs.
+*   **Agents :** chaque agent a une tâche précise (analyse de CV, analyse d'offre, matching, lettre de motivation, classement, recommandation d'offres, etc.). Ils utilisent des LLM (Google GenAI) et des embeddings (sentence-transformers).
+*   **Base de données :** MongoDB (connexion locale par défaut : `mongodb://localhost:27017`).
+
+La description fonctionnelle détaillée du frontend se trouve dans `architecture.md`.
+
+## Structure du dossier
+
+```
+JobLnes_full_project/
+├── app/                # Backend FastAPI (agents, routes, orchestrateur, schémas)
+├── joblens_frontend/   # Frontend Next.js
+├── scripts/            # Scripts utilitaires
+├── architecture.md     # Description fonctionnelle du frontend
+└── requirements.txt    # Dépendances Python
+```
 
 ## Pour commencer
 
 ### Prérequis
 
 *   Python 3.9+
-*   Node.js 14+
-*   MongoDB
+*   Node.js 18+
+*   MongoDB en cours d'exécution sur `localhost:27017`
+*   Une clé d'API Google GenAI
 
 ### Installation
 
-1.  **Clonez le référentiel :**
+1.  **Clonez le dépôt et placez-vous dans le dossier du projet :**
     ```bash
-    git clone https://github.com/your-username/candidate-screening-agent.git
-    cd candidate-screening-agent
+    git clone https://github.com/mohameddhiatoumi7-lgtm/Candidate-Screening-Agent-Full.git
+    cd Candidate-Screening-Agent-Full/JobLnes_full_project
     ```
 
 2.  **Installez les dépendances du backend :**
@@ -69,23 +83,27 @@ La plateforme NueraHire est construite sur une architecture de microservices mod
     pip install -r requirements.txt
     ```
 
-3.  **Installez les dépendances du frontend :**
+3.  **Configurez la clé d'API :**
     ```bash
-    cd NueraHire
+    export GOOGLE_GENAI_API_KEY="votre_cle"
+    ```
+
+4.  **Installez les dépendances du frontend :**
+    ```bash
+    cd joblens_frontend
     npm install
     ```
 
 ### Exécution de l'application
 
-1.  **Démarrez le serveur backend :**
+1.  **Démarrez le serveur backend** (depuis `JobLnes_full_project`) :
     ```bash
     uvicorn app.main:app --reload
     ```
+    La documentation interactive de l'API est disponible sur `http://localhost:8000/docs`.
 
-2.  **Démarrez l'application frontend :**
+2.  **Démarrez le frontend** (depuis `JobLnes_full_project/joblens_frontend`) :
     ```bash
-    cd NueraHire
     npm run dev
     ```
-
-L'application sera alors disponible à l'adresse `http://localhost:5173`.
+    L'application est alors disponible sur `http://localhost:3000`.
